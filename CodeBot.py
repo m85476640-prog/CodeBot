@@ -10,7 +10,6 @@ import sys
 import re
 from datetime import datetime, timedelta
 from typing import Optional
-import subprocess
 import tempfile
 
 intents = discord.Intents.all()
@@ -35,44 +34,71 @@ CHALLENGES = {
         "easy": [
             {
                 "title": "عكس النص",
-                "description": "اكتب كود يستقبل نص من المستخدم ويطبعه معكوس بدون استخدام reverse أو [::-1]",
-                "template": "s = input()\n# اكتب حلك هنا",
+                "description": (
+                    "**المطلوب:** اكتب برنامج يستقبل نص من المستخدم ويطبعه معكوس.\n\n"
+                    "**التفاصيل:**\n"
+                    "• البرنامج يستقبل سطر واحد فيه نص\n"
+                    "• يطبع نفس النص لكن معكوس (آخر حرف يصير أول حرف وهكذا)\n"
+                    "• مثال: الكلمة hello تصير olleh\n\n"
+                    "**ملاحظة:** أي طريقة حل مقبولة ما دام الناتج صحيح"
+                ),
                 "test_cases": [
                     {"input": "hello", "output": "olleh"},
                     {"input": "world", "output": "dlrow"},
                     {"input": "abc", "output": "cba"},
-                    {"input": "a", "output": "a"}
+                    {"input": "a", "output": "a"},
+                    {"input": "12345", "output": "54321"}
                 ],
                 "xp": 30
             },
             {
                 "title": "عد الحروف المتحركة",
-                "description": "اكتب كود يستقبل نص من المستخدم ويطبع عدد الحروف المتحركة (a,e,i,o,u) كبيرة وصغيرة",
-                "template": "s = input()\n# اكتب حلك هنا",
+                "description": (
+                    "**المطلوب:** اكتب برنامج يستقبل نص ويطبع عدد الحروف المتحركة فيه.\n\n"
+                    "**التفاصيل:**\n"
+                    "• الحروف المتحركة هي: a, e, i, o, u\n"
+                    "• عد الحروف الكبيرة والصغيرة (A تتحسب مثل a)\n"
+                    "• اطبع رقم واحد فقط هو العدد\n\n"
+                    "**مثال:** النص hello فيه حرفين متحركة (e و o) فالناتج 2"
+                ),
                 "test_cases": [
                     {"input": "hello", "output": "2"},
                     {"input": "AEIOU", "output": "5"},
                     {"input": "xyz", "output": "0"},
-                    {"input": "Beautiful", "output": "5"}
+                    {"input": "Beautiful", "output": "5"},
+                    {"input": "aaa", "output": "3"}
                 ],
                 "xp": 30
             },
             {
-                "title": "مجموع الأرقام",
-                "description": "اكتب كود يستقبل رقم من المستخدم ويطبع مجموع أرقامه",
-                "template": "n = input()\n# اكتب حلك هنا",
+                "title": "مجموع أرقام العدد",
+                "description": (
+                    "**المطلوب:** اكتب برنامج يستقبل رقم ويطبع مجموع أرقامه.\n\n"
+                    "**التفاصيل:**\n"
+                    "• البرنامج يستقبل رقم صحيح\n"
+                    "• يطبع مجموع كل الأرقام (الخانات) فيه\n"
+                    "• مثال: الرقم 123 مجموع أرقامه 1+2+3 = 6\n\n"
+                    "**ملاحظة:** الرقم دايماً موجب أو صفر"
+                ),
                 "test_cases": [
                     {"input": "123", "output": "6"},
                     {"input": "999", "output": "27"},
                     {"input": "0", "output": "0"},
-                    {"input": "10", "output": "1"}
+                    {"input": "10", "output": "1"},
+                    {"input": "55", "output": "10"}
                 ],
                 "xp": 30
             },
             {
-                "title": "تحويل الحرارة",
-                "description": "اكتب كود يستقبل درجة حرارة بالسيلسيوس ويطبعها بالفهرنهايت (F = C * 9/5 + 32) كرقم صحيح",
-                "template": "c = float(input())\n# اكتب حلك هنا",
+                "title": "تحويل درجة الحرارة",
+                "description": (
+                    "**المطلوب:** اكتب برنامج يحول درجة الحرارة من سيلسيوس لفهرنهايت.\n\n"
+                    "**التفاصيل:**\n"
+                    "• المعادلة: F = C × 9/5 + 32\n"
+                    "• البرنامج يستقبل رقم (درجة سيلسيوس)\n"
+                    "• يطبع النتيجة كرقم صحيح (بدون كسور)\n\n"
+                    "**مثال:** 0 سيلسيوس = 32 فهرنهايت"
+                ),
                 "test_cases": [
                     {"input": "0", "output": "32"},
                     {"input": "100", "output": "212"},
@@ -83,8 +109,13 @@ CHALLENGES = {
             },
             {
                 "title": "عد الكلمات",
-                "description": "اكتب كود يستقبل جملة ويطبع عدد الكلمات فيها",
-                "template": "s = input()\n# اكتب حلك هنا",
+                "description": (
+                    "**المطلوب:** اكتب برنامج يستقبل جملة ويطبع عدد الكلمات فيها.\n\n"
+                    "**التفاصيل:**\n"
+                    "• الكلمات مفصولة بمسافات\n"
+                    "• اطبع رقم واحد هو عدد الكلمات\n\n"
+                    "**مثال:** الجملة \"hello world\" فيها كلمتين فالناتج 2"
+                ),
                 "test_cases": [
                     {"input": "hello world", "output": "2"},
                     {"input": "I love programming", "output": "3"},
@@ -94,9 +125,15 @@ CHALLENGES = {
                 "xp": 25
             },
             {
-                "title": "أكبر من رقمين",
-                "description": "اكتب كود يستقبل رقمين مفصولين بمسافة ويطبع الأكبر",
-                "template": "a, b = map(int, input().split())\n# اكتب حلك هنا",
+                "title": "أكبر رقمين",
+                "description": (
+                    "**المطلوب:** اكتب برنامج يستقبل رقمين ويطبع الأكبر.\n\n"
+                    "**التفاصيل:**\n"
+                    "• البرنامج يستقبل سطر فيه رقمين مفصولين بمسافة\n"
+                    "• يطبع الرقم الأكبر\n"
+                    "• لو الرقمين متساويين اطبع أي واحد فيهم\n\n"
+                    "**مثال:** لو الدخل \"5 3\" الناتج 5"
+                ),
                 "test_cases": [
                     {"input": "5 3", "output": "5"},
                     {"input": "10 20", "output": "20"},
@@ -106,21 +143,33 @@ CHALLENGES = {
                 "xp": 20
             },
             {
-                "title": "هل الرقم سالب؟",
-                "description": "اكتب كود يستقبل رقم ويطبع positive لو موجب و negative لو سالب و zero لو صفر",
-                "template": "n = int(input())\n# اكتب حلك هنا",
+                "title": "زوجي أو فردي",
+                "description": (
+                    "**المطلوب:** اكتب برنامج يستقبل رقم ويحدد إذا كان زوجي أو فردي أو صفر.\n\n"
+                    "**التفاصيل:**\n"
+                    "• لو الرقم زوجي (يقبل القسمة على 2) اطبع: even\n"
+                    "• لو فردي اطبع: odd\n"
+                    "• لو صفر اطبع: zero\n\n"
+                    "**مثال:** الرقم 4 زوجي فالناتج even"
+                ),
                 "test_cases": [
-                    {"input": "5", "output": "positive"},
-                    {"input": "-3", "output": "negative"},
+                    {"input": "4", "output": "even"},
+                    {"input": "7", "output": "odd"},
                     {"input": "0", "output": "zero"},
-                    {"input": "100", "output": "positive"}
+                    {"input": "100", "output": "even"},
+                    {"input": "13", "output": "odd"}
                 ],
                 "xp": 20
             },
             {
                 "title": "مضاعفات الرقم",
-                "description": "اكتب كود يستقبل رقم n ويطبع أول 5 مضاعفات له مفصولة بمسافة",
-                "template": "n = int(input())\n# اكتب حلك هنا",
+                "description": (
+                    "**المطلوب:** اكتب برنامج يستقبل رقم ويطبع أول 5 مضاعفات له.\n\n"
+                    "**التفاصيل:**\n"
+                    "• المضاعفات مفصولة بمسافة\n"
+                    "• مضاعفات الرقم n هي: n, 2n, 3n, 4n, 5n\n\n"
+                    "**مثال:** مضاعفات 3 هي: 3 6 9 12 15"
+                ),
                 "test_cases": [
                     {"input": "3", "output": "3 6 9 12 15"},
                     {"input": "5", "output": "5 10 15 20 25"},
@@ -133,43 +182,78 @@ CHALLENGES = {
         "medium": [
             {
                 "title": "FizzBuzz",
-                "description": "اكتب كود يستقبل رقم n ويطبع من 1 لـ n مفصولة بفاصلة: الرقم يقبل القسمة على 3 اكتب Fizz، على 5 اكتب Buzz، على 3 و 5 اكتب FizzBuzz، غير كذا الرقم نفسه",
-                "template": "n = int(input())\n# اكتب حلك هنا",
+                "description": (
+                    "**المطلوب:** اكتب برنامج يطبع أرقام من 1 لرقم معين مع قواعد خاصة.\n\n"
+                    "**التفاصيل:**\n"
+                    "• البرنامج يستقبل رقم n\n"
+                    "• يطبع الأرقام من 1 إلى n مفصولة بفاصلة (,)\n"
+                    "• لو الرقم يقبل القسمة على 3 فقط: اكتب Fizz بدل الرقم\n"
+                    "• لو يقبل القسمة على 5 فقط: اكتب Buzz\n"
+                    "• لو يقبل القسمة على 3 و 5 معاً: اكتب FizzBuzz\n"
+                    "• غير كذا: اكتب الرقم نفسه\n\n"
+                    "**مثال:** لو n=5 الناتج: 1,2,Fizz,4,Buzz"
+                ),
                 "test_cases": [
                     {"input": "5", "output": "1,2,Fizz,4,Buzz"},
                     {"input": "15", "output": "1,2,Fizz,4,Buzz,Fizz,7,8,Fizz,Buzz,11,Fizz,13,14,FizzBuzz"},
-                    {"input": "3", "output": "1,2,Fizz"}
+                    {"input": "3", "output": "1,2,Fizz"},
+                    {"input": "1", "output": "1"}
                 ],
                 "xp": 60
             },
             {
-                "title": "Palindrome تحقق",
-                "description": "اكتب كود يستقبل نص ويطبع true لو النص palindrome و false لو لا. تجاهل المسافات والحروف الكبيرة",
-                "template": "s = input()\n# اكتب حلك هنا",
+                "title": "فحص Palindrome",
+                "description": (
+                    "**المطلوب:** اكتب برنامج يفحص هل النص يُقرأ من اليمين واليسار بنفس الطريقة.\n\n"
+                    "**التفاصيل:**\n"
+                    "• تجاهل المسافات عند المقارنة\n"
+                    "• تجاهل الفرق بين الحروف الكبيرة والصغيرة\n"
+                    "• لو palindrome اطبع: true\n"
+                    "• غير كذا اطبع: false\n\n"
+                    "**مثال:** racecar هي palindrome لأنها تُقرأ نفس الشيء من الجهتين"
+                ),
                 "test_cases": [
                     {"input": "racecar", "output": "true"},
                     {"input": "hello", "output": "false"},
                     {"input": "A man a plan a canal Panama", "output": "true"},
-                    {"input": "Was It A Rat I Saw", "output": "true"}
+                    {"input": "Was It A Rat I Saw", "output": "true"},
+                    {"input": "abc", "output": "false"}
                 ],
                 "xp": 60
             },
             {
                 "title": "ضغط النص",
-                "description": "اكتب كود يستقبل نص ويضغطه: الحروف المتكررة المتتالية تُكتب مرة مع عددها. لو مرة واحدة لا تكتب رقم",
-                "template": "s = input()\n# اكتب حلك هنا",
+                "description": (
+                    "**المطلوب:** اكتب برنامج يضغط النص بحيث الحروف المتكررة المتتالية تُكتب مرة مع عددها.\n\n"
+                    "**التفاصيل:**\n"
+                    "• لو حرف متكرر متتالي أكثر من مرة: اكتب الحرف ثم عدد التكرار\n"
+                    "• لو الحرف مرة واحدة فقط: اكتب الحرف بدون رقم\n\n"
+                    "**مثال:** aabcccccaaa تصير a2bc5a3\n"
+                    "• aa → a2 (حرف a مكرر مرتين)\n"
+                    "• b → b (مرة واحدة)\n"
+                    "• ccccc → c5 (خمس مرات)\n"
+                    "• aaa → a3 (ثلاث مرات)"
+                ),
                 "test_cases": [
                     {"input": "aabcccccaaa", "output": "a2bc5a3"},
                     {"input": "abc", "output": "abc"},
                     {"input": "aabb", "output": "a2b2"},
-                    {"input": "aaaa", "output": "a4"}
+                    {"input": "aaaa", "output": "a4"},
+                    {"input": "abba", "output": "ab2a"}
                 ],
                 "xp": 65
             },
             {
-                "title": "فيبوناتشي",
-                "description": "اكتب كود يستقبل رقم n ويطبع أول n أرقام من سلسلة فيبوناتشي مفصولة بفاصلة",
-                "template": "n = int(input())\n# اكتب حلك هنا",
+                "title": "سلسلة فيبوناتشي",
+                "description": (
+                    "**المطلوب:** اكتب برنامج يطبع أول n أرقام من سلسلة فيبوناتشي.\n\n"
+                    "**التفاصيل:**\n"
+                    "• سلسلة فيبوناتشي تبدأ بـ 0, 1\n"
+                    "• كل رقم بعدها = مجموع الرقمين اللي قبله\n"
+                    "• السلسلة: 0, 1, 1, 2, 3, 5, 8, 13, 21, ...\n"
+                    "• الأرقام مفصولة بفاصلة (,)\n\n"
+                    "**مثال:** لو n=5 الناتج: 0,1,1,2,3"
+                ),
                 "test_cases": [
                     {"input": "5", "output": "0,1,1,2,3"},
                     {"input": "8", "output": "0,1,1,2,3,5,8,13"},
@@ -179,19 +263,15 @@ CHALLENGES = {
                 "xp": 55
             },
             {
-                "title": "مصفوفة الضرب",
-                "description": "اكتب كود يستقبل رقم n ويطبع جدول الضرب لـ n من 1 لـ 10 بالشكل n*i=result كل واحد في سطر",
-                "template": "n = int(input())\n# اكتب حلك هنا",
-                "test_cases": [
-                    {"input": "2", "output": "2*1=2\n2*2=4\n2*3=6\n2*4=8\n2*5=10\n2*6=12\n2*7=14\n2*8=16\n2*9=18\n2*10=20"},
-                    {"input": "5", "output": "5*1=5\n5*2=10\n5*3=15\n5*4=20\n5*5=25\n5*6=30\n5*7=35\n5*8=40\n5*9=45\n5*10=50"}
-                ],
-                "xp": 55
-            },
-            {
                 "title": "إزالة التكرار",
-                "description": "اكتب كود يستقبل أرقام مفصولة بفاصلة ويطبعها بدون تكرار بنفس الترتيب مفصولة بفاصلة",
-                "template": "s = input()\n# اكتب حلك هنا",
+                "description": (
+                    "**المطلوب:** اكتب برنامج يحذف الأرقام المكررة ويحافظ على الترتيب الأصلي.\n\n"
+                    "**التفاصيل:**\n"
+                    "• البرنامج يستقبل أرقام مفصولة بفاصلة (,)\n"
+                    "• يطبع نفس الأرقام بدون تكرار مفصولة بفاصلة\n"
+                    "• لازم يحافظ على ترتيب أول ظهور لكل رقم\n\n"
+                    "**مثال:** 1,2,3,2,1,4 تصير 1,2,3,4"
+                ),
                 "test_cases": [
                     {"input": "1,2,3,2,1,4", "output": "1,2,3,4"},
                     {"input": "5,5,5", "output": "5"},
@@ -199,51 +279,105 @@ CHALLENGES = {
                     {"input": "3,1,3,1,2", "output": "3,1,2"}
                 ],
                 "xp": 55
+            },
+            {
+                "title": "جدول الضرب",
+                "description": (
+                    "**المطلوب:** اكتب برنامج يطبع جدول الضرب لرقم معين.\n\n"
+                    "**التفاصيل:**\n"
+                    "• البرنامج يستقبل رقم n\n"
+                    "• يطبع جدول الضرب من 1 لـ 10\n"
+                    "• كل سطر بالشكل: n*i=النتيجة\n"
+                    "• بدون مسافات حول علامة الضرب أو المساواة\n\n"
+                    "**مثال:** لو n=2 أول سطر: 2*1=2"
+                ),
+                "test_cases": [
+                    {"input": "2", "output": "2*1=2\n2*2=4\n2*3=6\n2*4=8\n2*5=10\n2*6=12\n2*7=14\n2*8=16\n2*9=18\n2*10=20"},
+                    {"input": "5", "output": "5*1=5\n5*2=10\n5*3=15\n5*4=20\n5*5=25\n5*6=30\n5*7=35\n5*8=40\n5*9=45\n5*10=50"}
+                ],
+                "xp": 50
             }
         ],
         "hard": [
             {
                 "title": "أطول سلسلة بدون تكرار",
-                "description": "اكتب كود يستقبل نص ويطبع طول أطول سلسلة فرعية متتالية بدون حروف مكررة",
-                "template": "s = input()\n# اكتب حلك هنا",
+                "description": (
+                    "**المطلوب:** اكتب برنامج يجد طول أطول جزء متتالي من النص بدون حروف مكررة.\n\n"
+                    "**التفاصيل:**\n"
+                    "• البرنامج يستقبل نص\n"
+                    "• يطبع رقم واحد: طول أطول سلسلة فرعية متتالية ما فيها حرف مكرر\n\n"
+                    "**مثال:** في النص abcabcbb:\n"
+                    "• abc طولها 3 (بدون تكرار) ✓\n"
+                    "• abca فيها a مكرر ✗\n"
+                    "• أطول سلسلة بدون تكرار طولها 3"
+                ),
                 "test_cases": [
                     {"input": "abcabcbb", "output": "3"},
                     {"input": "bbbbb", "output": "1"},
                     {"input": "pwwkew", "output": "3"},
-                    {"input": "abcdef", "output": "6"}
+                    {"input": "abcdef", "output": "6"},
+                    {"input": "aab", "output": "2"}
                 ],
                 "xp": 100
             },
             {
                 "title": "الأقواس المتوازنة",
-                "description": "اكتب كود يستقبل نص فيه أقواس (){}[] ويطبع true لو متوازنة و false لو لا",
-                "template": "s = input()\n# اكتب حلك هنا",
+                "description": (
+                    "**المطلوب:** اكتب برنامج يفحص هل الأقواس في النص متوازنة.\n\n"
+                    "**التفاصيل:**\n"
+                    "• الأقواس المطلوب فحصها: () {} []\n"
+                    "• كل قوس فتح لازم يكون له قوس إغلاق من نفس النوع\n"
+                    "• الأقواس لازم تكون بالترتيب الصحيح\n"
+                    "• لو متوازنة اطبع: true\n"
+                    "• غير كذا اطبع: false\n"
+                    "• النص الفاضي يعتبر متوازن\n\n"
+                    "**مثال:** ([{}]) متوازنة → true\n"
+                    "**مثال:** {[}] مش متوازنة → false"
+                ),
                 "test_cases": [
                     {"input": "()[]{}", "output": "true"},
                     {"input": "(]", "output": "false"},
                     {"input": "([{}])", "output": "true"},
                     {"input": "{[}]", "output": "false"},
-                    {"input": "", "output": "true"}
+                    {"input": "", "output": "true"},
+                    {"input": "((()))", "output": "true"}
                 ],
                 "xp": 100
             },
             {
                 "title": "أرقام رومانية",
-                "description": "اكتب كود يستقبل رقم روماني ويطبع قيمته العددية",
-                "template": "s = input()\n# اكتب حلك هنا",
+                "description": (
+                    "**المطلوب:** اكتب برنامج يحول رقم روماني لرقم عادي.\n\n"
+                    "**التفاصيل:**\n"
+                    "• الرموز الرومانية وقيمها:\n"
+                    "  I=1, V=5, X=10, L=50, C=100, D=500, M=1000\n"
+                    "• القاعدة: لو رمز أصغر جاء قبل رمز أكبر = طرح\n"
+                    "  مثال: IV = 5-1 = 4\n"
+                    "  مثال: IX = 10-1 = 9\n"
+                    "• غير كذا = جمع: VII = 5+1+1 = 7\n\n"
+                    "**مثال:** MCMXCIV = 1000+900+90+4 = 1994"
+                ),
                 "test_cases": [
                     {"input": "III", "output": "3"},
                     {"input": "IV", "output": "4"},
                     {"input": "IX", "output": "9"},
                     {"input": "XLII", "output": "42"},
-                    {"input": "MCMXCIV", "output": "1994"}
+                    {"input": "MCMXCIV", "output": "1994"},
+                    {"input": "VII", "output": "7"}
                 ],
                 "xp": 100
             },
             {
-                "title": "أعداد أولية",
-                "description": "اكتب كود يستقبل رقم n ويطبع جميع الأعداد الأولية من 2 إلى n مفصولة بفاصلة",
-                "template": "n = int(input())\n# اكتب حلك هنا",
+                "title": "الأعداد الأولية",
+                "description": (
+                    "**المطلوب:** اكتب برنامج يطبع كل الأعداد الأولية من 2 لرقم معين.\n\n"
+                    "**التفاصيل:**\n"
+                    "• العدد الأولي: رقم أكبر من 1 ما يقبل القسمة إلا على نفسه و 1\n"
+                    "• أمثلة أعداد أولية: 2, 3, 5, 7, 11, 13, ...\n"
+                    "• الأرقام مفصولة بفاصلة (,)\n"
+                    "• لو ما في أعداد أولية (مثل n=1) اطبع سطر فاضي\n\n"
+                    "**مثال:** لو n=10 الناتج: 2,3,5,7"
+                ),
                 "test_cases": [
                     {"input": "10", "output": "2,3,5,7"},
                     {"input": "20", "output": "2,3,5,7,11,13,17,19"},
@@ -253,9 +387,17 @@ CHALLENGES = {
                 "xp": 90
             },
             {
-                "title": "تحويل للنظام الثنائي",
-                "description": "اكتب كود يستقبل رقم عشري ويطبعه بالنظام الثنائي بدون استخدام bin()",
-                "template": "n = int(input())\n# اكتب حلك هنا",
+                "title": "التحويل للنظام الثنائي",
+                "description": (
+                    "**المطلوب:** اكتب برنامج يحول رقم عشري للنظام الثنائي.\n\n"
+                    "**التفاصيل:**\n"
+                    "• النظام الثنائي يستخدم 0 و 1 فقط\n"
+                    "• الطريقة: قسم الرقم على 2 وخذ الباقي بشكل متكرر\n"
+                    "• الصفر في الثنائي هو 0\n\n"
+                    "**مثال:** 10 في الثنائي = 1010\n"
+                    "لأن: 10÷2=5 باقي 0, 5÷2=2 باقي 1, 2÷2=1 باقي 0, 1÷2=0 باقي 1\n"
+                    "اقرأ البواقي من تحت لفوق: 1010"
+                ),
                 "test_cases": [
                     {"input": "10", "output": "1010"},
                     {"input": "0", "output": "0"},
@@ -271,20 +413,32 @@ CHALLENGES = {
         "easy": [
             {
                 "title": "عكس النص",
-                "description": "اكتب برنامج C++ يستقبل نص ويطبعه معكوس بدون استخدام reverse",
-                "template": '#include <iostream>\n#include <string>\nusing namespace std;\nint main() {\n    string s;\n    cin >> s;\n    // اكتب حلك هنا\n    return 0;\n}',
+                "description": (
+                    "**المطلوب:** اكتب برنامج C++ يستقبل نص ويطبعه معكوس.\n\n"
+                    "**التفاصيل:**\n"
+                    "• استخدم cin لاستقبال النص و cout للطباعة\n"
+                    "• آخر حرف يصير أول حرف وهكذا\n"
+                    "• أي طريقة حل مقبولة\n\n"
+                    "**مثال:** hello → olleh"
+                ),
                 "test_cases": [
                     {"input": "hello", "output": "olleh"},
                     {"input": "world", "output": "dlrow"},
                     {"input": "abc", "output": "cba"},
-                    {"input": "a", "output": "a"}
+                    {"input": "a", "output": "a"},
+                    {"input": "12345", "output": "54321"}
                 ],
                 "xp": 35
             },
             {
                 "title": "عد الحروف المتحركة",
-                "description": "اكتب برنامج C++ يستقبل نص ويطبع عدد الحروف المتحركة (a,e,i,o,u) كبيرة وصغيرة",
-                "template": '#include <iostream>\n#include <string>\nusing namespace std;\nint main() {\n    string s;\n    cin >> s;\n    // اكتب حلك هنا\n    return 0;\n}',
+                "description": (
+                    "**المطلوب:** اكتب برنامج C++ يستقبل نص ويطبع عدد الحروف المتحركة.\n\n"
+                    "**التفاصيل:**\n"
+                    "• الحروف المتحركة: a, e, i, o, u (كبيرة وصغيرة)\n"
+                    "• اطبع العدد فقط\n\n"
+                    "**مثال:** hello فيه 2 حروف متحركة"
+                ),
                 "test_cases": [
                     {"input": "hello", "output": "2"},
                     {"input": "AEIOU", "output": "5"},
@@ -294,9 +448,14 @@ CHALLENGES = {
                 "xp": 35
             },
             {
-                "title": "مجموع الأرقام",
-                "description": "اكتب برنامج C++ يستقبل رقم ويطبع مجموع أرقامه",
-                "template": '#include <iostream>\nusing namespace std;\nint main() {\n    int n;\n    cin >> n;\n    // اكتب حلك هنا\n    return 0;\n}',
+                "title": "مجموع أرقام العدد",
+                "description": (
+                    "**المطلوب:** اكتب برنامج C++ يستقبل رقم ويطبع مجموع أرقامه.\n\n"
+                    "**التفاصيل:**\n"
+                    "• خذ كل خانة واجمعها\n"
+                    "• مثال: 123 → 1+2+3 = 6\n\n"
+                    "**ملاحظة:** ممكن تتعامل معاه كنص أو كرقم"
+                ),
                 "test_cases": [
                     {"input": "123", "output": "6"},
                     {"input": "999", "output": "27"},
@@ -306,9 +465,14 @@ CHALLENGES = {
                 "xp": 35
             },
             {
-                "title": "أكبر من رقمين",
-                "description": "اكتب برنامج C++ يستقبل رقمين ويطبع الأكبر",
-                "template": '#include <iostream>\nusing namespace std;\nint main() {\n    int a, b;\n    cin >> a >> b;\n    // اكتب حلك هنا\n    return 0;\n}',
+                "title": "أكبر رقمين",
+                "description": (
+                    "**المطلوب:** اكتب برنامج C++ يستقبل رقمين ويطبع الأكبر.\n\n"
+                    "**التفاصيل:**\n"
+                    "• الرقمين في سطر واحد مفصولين بمسافة\n"
+                    "• لو متساويين اطبع أي واحد\n\n"
+                    "**مثال:** 5 3 → 5"
+                ),
                 "test_cases": [
                     {"input": "5 3", "output": "5"},
                     {"input": "10 20", "output": "20"},
@@ -319,8 +483,13 @@ CHALLENGES = {
             },
             {
                 "title": "مضاعفات الرقم",
-                "description": "اكتب برنامج C++ يستقبل رقم n ويطبع أول 5 مضاعفات له مفصولة بمسافة",
-                "template": '#include <iostream>\nusing namespace std;\nint main() {\n    int n;\n    cin >> n;\n    // اكتب حلك هنا\n    return 0;\n}',
+                "description": (
+                    "**المطلوب:** اكتب برنامج C++ يطبع أول 5 مضاعفات لرقم.\n\n"
+                    "**التفاصيل:**\n"
+                    "• المضاعفات مفصولة بمسافة\n"
+                    "• مضاعفات n: n, 2n, 3n, 4n, 5n\n\n"
+                    "**مثال:** 3 → 3 6 9 12 15"
+                ),
                 "test_cases": [
                     {"input": "3", "output": "3 6 9 12 15"},
                     {"input": "5", "output": "5 10 15 20 25"},
@@ -330,9 +499,14 @@ CHALLENGES = {
                 "xp": 30
             },
             {
-                "title": "تحويل الحرارة",
-                "description": "اكتب برنامج C++ يستقبل درجة حرارة بالسيلسيوس ويطبعها بالفهرنهايت كرقم صحيح",
-                "template": '#include <iostream>\nusing namespace std;\nint main() {\n    int c;\n    cin >> c;\n    // اكتب حلك هنا\n    return 0;\n}',
+                "title": "تحويل درجة الحرارة",
+                "description": (
+                    "**المطلوب:** اكتب برنامج C++ يحول سيلسيوس لفهرنهايت.\n\n"
+                    "**التفاصيل:**\n"
+                    "• المعادلة: F = C × 9/5 + 32\n"
+                    "• اطبع رقم صحيح\n\n"
+                    "**مثال:** 0 → 32"
+                ),
                 "test_cases": [
                     {"input": "0", "output": "32"},
                     {"input": "100", "output": "212"},
@@ -345,8 +519,16 @@ CHALLENGES = {
         "medium": [
             {
                 "title": "FizzBuzz",
-                "description": "اكتب برنامج C++ يستقبل رقم n ويطبع من 1 لـ n مفصولة بفاصلة: يقبل القسمة على 3 اكتب Fizz، على 5 اكتب Buzz، على 3 و 5 اكتب FizzBuzz",
-                "template": '#include <iostream>\nusing namespace std;\nint main() {\n    int n;\n    cin >> n;\n    // اكتب حلك هنا\n    return 0;\n}',
+                "description": (
+                    "**المطلوب:** اكتب برنامج C++ يطبع FizzBuzz من 1 لـ n.\n\n"
+                    "**التفاصيل:**\n"
+                    "• يقبل القسمة على 3 فقط → Fizz\n"
+                    "• يقبل القسمة على 5 فقط → Buzz\n"
+                    "• يقبل القسمة على 3 و 5 → FizzBuzz\n"
+                    "• غير كذا → الرقم نفسه\n"
+                    "• مفصولة بفاصلة (,)\n\n"
+                    "**مثال:** n=5 → 1,2,Fizz,4,Buzz"
+                ),
                 "test_cases": [
                     {"input": "5", "output": "1,2,Fizz,4,Buzz"},
                     {"input": "15", "output": "1,2,Fizz,4,Buzz,Fizz,7,8,Fizz,Buzz,11,Fizz,13,14,FizzBuzz"},
@@ -355,9 +537,15 @@ CHALLENGES = {
                 "xp": 65
             },
             {
-                "title": "فيبوناتشي",
-                "description": "اكتب برنامج C++ يستقبل رقم n ويطبع أول n أرقام فيبوناتشي مفصولة بفاصلة",
-                "template": '#include <iostream>\nusing namespace std;\nint main() {\n    int n;\n    cin >> n;\n    // اكتب حلك هنا\n    return 0;\n}',
+                "title": "سلسلة فيبوناتشي",
+                "description": (
+                    "**المطلوب:** اكتب برنامج C++ يطبع أول n أرقام فيبوناتشي.\n\n"
+                    "**التفاصيل:**\n"
+                    "• تبدأ بـ 0, 1\n"
+                    "• كل رقم = مجموع اللي قبله\n"
+                    "• مفصولة بفاصلة\n\n"
+                    "**مثال:** n=5 → 0,1,1,2,3"
+                ),
                 "test_cases": [
                     {"input": "5", "output": "0,1,1,2,3"},
                     {"input": "8", "output": "0,1,1,2,3,5,8,13"},
@@ -368,8 +556,13 @@ CHALLENGES = {
             },
             {
                 "title": "عكس رقم",
-                "description": "اكتب برنامج C++ يستقبل رقم صحيح ويطبعه معكوس",
-                "template": '#include <iostream>\nusing namespace std;\nint main() {\n    int n;\n    cin >> n;\n    // اكتب حلك هنا\n    return 0;\n}',
+                "description": (
+                    "**المطلوب:** اكتب برنامج C++ يعكس رقم صحيح.\n\n"
+                    "**التفاصيل:**\n"
+                    "• الأصفار في النهاية تختفي بعد العكس\n"
+                    "• مثال: 1000 معكوسه 1 (مش 0001)\n\n"
+                    "**مثال:** 123 → 321"
+                ),
                 "test_cases": [
                     {"input": "123", "output": "321"},
                     {"input": "1000", "output": "1"},
@@ -379,14 +572,19 @@ CHALLENGES = {
                 "xp": 55
             },
             {
-                "title": "ترتيب Bubble Sort",
-                "description": "اكتب برنامج C++ يستقبل أرقام مفصولة بفاصلة ويطبعها مرتبة تصاعدياً بـ Bubble Sort",
-                "template": '#include <iostream>\n#include <string>\n#include <vector>\n#include <sstream>\nusing namespace std;\nint main() {\n    string s;\n    getline(cin, s);\n    // اكتب حلك هنا\n    return 0;\n}',
+                "title": "ضغط النص",
+                "description": (
+                    "**المطلوب:** اكتب برنامج C++ يضغط النص.\n\n"
+                    "**التفاصيل:**\n"
+                    "• الحروف المتكررة المتتالية: حرف + عدد\n"
+                    "• لو مرة واحدة: الحرف بدون رقم\n\n"
+                    "**مثال:** aabcccccaaa → a2bc5a3"
+                ),
                 "test_cases": [
-                    {"input": "5,3,1,4,2", "output": "1,2,3,4,5"},
-                    {"input": "9,1,5", "output": "1,5,9"},
-                    {"input": "1", "output": "1"},
-                    {"input": "3,3,1", "output": "1,3,3"}
+                    {"input": "aabcccccaaa", "output": "a2bc5a3"},
+                    {"input": "abc", "output": "abc"},
+                    {"input": "aabb", "output": "a2b2"},
+                    {"input": "aaaa", "output": "a4"}
                 ],
                 "xp": 65
             }
@@ -394,8 +592,16 @@ CHALLENGES = {
         "hard": [
             {
                 "title": "الأقواس المتوازنة",
-                "description": "اكتب برنامج C++ يستقبل نص فيه أقواس (){}[] ويطبع true لو متوازنة و false لو لا",
-                "template": '#include <iostream>\n#include <string>\n#include <stack>\nusing namespace std;\nint main() {\n    string s;\n    getline(cin, s);\n    // اكتب حلك هنا\n    return 0;\n}',
+                "description": (
+                    "**المطلوب:** اكتب برنامج C++ يفحص هل الأقواس متوازنة.\n\n"
+                    "**التفاصيل:**\n"
+                    "• الأقواس: () {} []\n"
+                    "• لو متوازنة → true\n"
+                    "• غير كذا → false\n"
+                    "• النص الفاضي = true\n"
+                    "• استخدم getline للقراءة عشان ممكن يكون فاضي\n\n"
+                    "**مثال:** ([{}]) → true"
+                ),
                 "test_cases": [
                     {"input": "()[]{}", "output": "true"},
                     {"input": "(]", "output": "false"},
@@ -406,9 +612,15 @@ CHALLENGES = {
                 "xp": 110
             },
             {
-                "title": "أعداد أولية",
-                "description": "اكتب برنامج C++ يستقبل رقم n ويطبع الأعداد الأولية من 2 إلى n مفصولة بفاصلة",
-                "template": '#include <iostream>\nusing namespace std;\nint main() {\n    int n;\n    cin >> n;\n    // اكتب حلك هنا\n    return 0;\n}',
+                "title": "الأعداد الأولية",
+                "description": (
+                    "**المطلوب:** اكتب برنامج C++ يطبع الأعداد الأولية من 2 لـ n.\n\n"
+                    "**التفاصيل:**\n"
+                    "• العدد الأولي: ما يقبل القسمة إلا على نفسه و 1\n"
+                    "• مفصولة بفاصلة\n"
+                    "• لو n=1 اطبع سطر فاضي\n\n"
+                    "**مثال:** n=10 → 2,3,5,7"
+                ),
                 "test_cases": [
                     {"input": "10", "output": "2,3,5,7"},
                     {"input": "20", "output": "2,3,5,7,11,13,17,19"},
@@ -418,22 +630,15 @@ CHALLENGES = {
                 "xp": 100
             },
             {
-                "title": "تحويل للنظام الثنائي",
-                "description": "اكتب برنامج C++ يستقبل رقم عشري ويطبعه بالنظام الثنائي بدون دوال جاهزة",
-                "template": '#include <iostream>\n#include <string>\nusing namespace std;\nint main() {\n    int n;\n    cin >> n;\n    // اكتب حلك هنا\n    return 0;\n}',
-                "test_cases": [
-                    {"input": "10", "output": "1010"},
-                    {"input": "0", "output": "0"},
-                    {"input": "255", "output": "11111111"},
-                    {"input": "1", "output": "1"},
-                    {"input": "7", "output": "111"}
-                ],
-                "xp": 95
-            },
-            {
                 "title": "أرقام رومانية",
-                "description": "اكتب برنامج C++ يستقبل رقم روماني ويطبع قيمته العددية",
-                "template": '#include <iostream>\n#include <string>\n#include <map>\nusing namespace std;\nint main() {\n    string s;\n    cin >> s;\n    // اكتب حلك هنا\n    return 0;\n}',
+                "description": (
+                    "**المطلوب:** اكتب برنامج C++ يحول رقم روماني لعادي.\n\n"
+                    "**التفاصيل:**\n"
+                    "• I=1, V=5, X=10, L=50, C=100, D=500, M=1000\n"
+                    "• لو رمز أصغر قبل أكبر = طرح (IV=4)\n"
+                    "• غير كذا = جمع (VII=7)\n\n"
+                    "**مثال:** MCMXCIV → 1994"
+                ),
                 "test_cases": [
                     {"input": "III", "output": "3"},
                     {"input": "IV", "output": "4"},
@@ -442,6 +647,24 @@ CHALLENGES = {
                     {"input": "MCMXCIV", "output": "1994"}
                 ],
                 "xp": 105
+            },
+            {
+                "title": "التحويل للنظام الثنائي",
+                "description": (
+                    "**المطلوب:** اكتب برنامج C++ يحول رقم عشري لثنائي.\n\n"
+                    "**التفاصيل:**\n"
+                    "• الصفر = 0\n"
+                    "• قسم على 2 وخذ البواقي\n\n"
+                    "**مثال:** 10 → 1010"
+                ),
+                "test_cases": [
+                    {"input": "10", "output": "1010"},
+                    {"input": "0", "output": "0"},
+                    {"input": "255", "output": "11111111"},
+                    {"input": "1", "output": "1"},
+                    {"input": "7", "output": "111"}
+                ],
+                "xp": 95
             }
         ]
     },
@@ -449,8 +672,13 @@ CHALLENGES = {
         "easy": [
             {
                 "title": "عكس النص",
-                "description": "اكتب برنامج C# يستقبل نص ويطبعه معكوس بدون Array.Reverse",
-                "template": 'using System;\nclass Program {\n    static void Main() {\n        string s = Console.ReadLine();\n        // اكتب حلك هنا\n    }\n}',
+                "description": (
+                    "**المطلوب:** اكتب برنامج C# يستقبل نص ويطبعه معكوس.\n\n"
+                    "**التفاصيل:**\n"
+                    "• استخدم Console.ReadLine() و Console.WriteLine()\n"
+                    "• أي طريقة مقبولة\n\n"
+                    "**مثال:** hello → olleh"
+                ),
                 "test_cases": [
                     {"input": "hello", "output": "olleh"},
                     {"input": "world", "output": "dlrow"},
@@ -461,8 +689,13 @@ CHALLENGES = {
             },
             {
                 "title": "عد الحروف المتحركة",
-                "description": "اكتب برنامج C# يستقبل نص ويطبع عدد الحروف المتحركة",
-                "template": 'using System;\nclass Program {\n    static void Main() {\n        string s = Console.ReadLine();\n        // اكتب حلك هنا\n    }\n}',
+                "description": (
+                    "**المطلوب:** اكتب برنامج C# يعد الحروف المتحركة في نص.\n\n"
+                    "**التفاصيل:**\n"
+                    "• الحروف: a, e, i, o, u (كبيرة وصغيرة)\n"
+                    "• اطبع العدد فقط\n\n"
+                    "**مثال:** hello → 2"
+                ),
                 "test_cases": [
                     {"input": "hello", "output": "2"},
                     {"input": "AEIOU", "output": "5"},
@@ -472,9 +705,13 @@ CHALLENGES = {
                 "xp": 35
             },
             {
-                "title": "مجموع الأرقام",
-                "description": "اكتب برنامج C# يستقبل رقم ويطبع مجموع أرقامه",
-                "template": 'using System;\nclass Program {\n    static void Main() {\n        string n = Console.ReadLine();\n        // اكتب حلك هنا\n    }\n}',
+                "title": "مجموع أرقام العدد",
+                "description": (
+                    "**المطلوب:** اكتب برنامج C# يطبع مجموع أرقام عدد.\n\n"
+                    "**التفاصيل:**\n"
+                    "• مثال: 123 → 6 (لأن 1+2+3=6)\n\n"
+                    "**ملاحظة:** أي طريقة مقبولة"
+                ),
                 "test_cases": [
                     {"input": "123", "output": "6"},
                     {"input": "999", "output": "27"},
@@ -484,9 +721,14 @@ CHALLENGES = {
                 "xp": 35
             },
             {
-                "title": "أكبر من رقمين",
-                "description": "اكتب برنامج C# يستقبل رقمين مفصولين بمسافة ويطبع الأكبر",
-                "template": 'using System;\nclass Program {\n    static void Main() {\n        string[] parts = Console.ReadLine().Split();\n        int a = int.Parse(parts[0]);\n        int b = int.Parse(parts[1]);\n        // اكتب حلك هنا\n    }\n}',
+                "title": "أكبر رقمين",
+                "description": (
+                    "**المطلوب:** اكتب برنامج C# يستقبل رقمين ويطبع الأكبر.\n\n"
+                    "**التفاصيل:**\n"
+                    "• رقمين في سطر مفصولين بمسافة\n"
+                    "• لو متساويين اطبع أي واحد\n\n"
+                    "**مثال:** 5 3 → 5"
+                ),
                 "test_cases": [
                     {"input": "5 3", "output": "5"},
                     {"input": "10 20", "output": "20"},
@@ -497,8 +739,10 @@ CHALLENGES = {
             },
             {
                 "title": "مضاعفات الرقم",
-                "description": "اكتب برنامج C# يستقبل رقم n ويطبع أول 5 مضاعفات مفصولة بمسافة",
-                "template": 'using System;\nclass Program {\n    static void Main() {\n        int n = int.Parse(Console.ReadLine());\n        // اكتب حلك هنا\n    }\n}',
+                "description": (
+                    "**المطلوب:** اكتب برنامج C# يطبع أول 5 مضاعفات لرقم مفصولة بمسافة.\n\n"
+                    "**مثال:** 3 → 3 6 9 12 15"
+                ),
                 "test_cases": [
                     {"input": "3", "output": "3 6 9 12 15"},
                     {"input": "5", "output": "5 10 15 20 25"},
@@ -508,9 +752,12 @@ CHALLENGES = {
                 "xp": 30
             },
             {
-                "title": "تحويل الحرارة",
-                "description": "اكتب برنامج C# يستقبل درجة سيلسيوس ويطبعها فهرنهايت كرقم صحيح",
-                "template": 'using System;\nclass Program {\n    static void Main() {\n        int c = int.Parse(Console.ReadLine());\n        // اكتب حلك هنا\n    }\n}',
+                "title": "تحويل درجة الحرارة",
+                "description": (
+                    "**المطلوب:** اكتب برنامج C# يحول سيلسيوس لفهرنهايت.\n\n"
+                    "**المعادلة:** F = C × 9/5 + 32 (رقم صحيح)\n\n"
+                    "**مثال:** 0 → 32"
+                ),
                 "test_cases": [
                     {"input": "0", "output": "32"},
                     {"input": "100", "output": "212"},
@@ -523,8 +770,15 @@ CHALLENGES = {
         "medium": [
             {
                 "title": "FizzBuzz",
-                "description": "اكتب برنامج C# يستقبل رقم n ويطبع FizzBuzz من 1 لـ n مفصولة بفاصلة",
-                "template": 'using System;\nclass Program {\n    static void Main() {\n        int n = int.Parse(Console.ReadLine());\n        // اكتب حلك هنا\n    }\n}',
+                "description": (
+                    "**المطلوب:** اكتب برنامج C# يطبع FizzBuzz من 1 لـ n مفصولة بفاصلة.\n\n"
+                    "**القواعد:**\n"
+                    "• قسمة على 3 → Fizz\n"
+                    "• قسمة على 5 → Buzz\n"
+                    "• قسمة على 3 و 5 → FizzBuzz\n"
+                    "• غير كذا → الرقم\n\n"
+                    "**مثال:** n=5 → 1,2,Fizz,4,Buzz"
+                ),
                 "test_cases": [
                     {"input": "5", "output": "1,2,Fizz,4,Buzz"},
                     {"input": "15", "output": "1,2,Fizz,4,Buzz,Fizz,7,8,Fizz,Buzz,11,Fizz,13,14,FizzBuzz"},
@@ -533,9 +787,12 @@ CHALLENGES = {
                 "xp": 65
             },
             {
-                "title": "فيبوناتشي",
-                "description": "اكتب برنامج C# يستقبل رقم n ويطبع أول n أرقام فيبوناتشي مفصولة بفاصلة",
-                "template": 'using System;\nclass Program {\n    static void Main() {\n        int n = int.Parse(Console.ReadLine());\n        // اكتب حلك هنا\n    }\n}',
+                "title": "سلسلة فيبوناتشي",
+                "description": (
+                    "**المطلوب:** اكتب برنامج C# يطبع أول n أرقام فيبوناتشي مفصولة بفاصلة.\n\n"
+                    "**السلسلة:** 0, 1, 1, 2, 3, 5, 8, ...\n\n"
+                    "**مثال:** n=5 → 0,1,1,2,3"
+                ),
                 "test_cases": [
                     {"input": "5", "output": "0,1,1,2,3"},
                     {"input": "8", "output": "0,1,1,2,3,5,8,13"},
@@ -546,8 +803,11 @@ CHALLENGES = {
             },
             {
                 "title": "عكس رقم",
-                "description": "اكتب برنامج C# يستقبل رقم صحيح ويطبعه معكوس",
-                "template": 'using System;\nclass Program {\n    static void Main() {\n        int n = int.Parse(Console.ReadLine());\n        // اكتب حلك هنا\n    }\n}',
+                "description": (
+                    "**المطلوب:** اكتب برنامج C# يعكس رقم صحيح.\n\n"
+                    "**ملاحظة:** 1000 معكوسه 1\n\n"
+                    "**مثال:** 123 → 321"
+                ),
                 "test_cases": [
                     {"input": "123", "output": "321"},
                     {"input": "1000", "output": "1"},
@@ -558,8 +818,10 @@ CHALLENGES = {
             },
             {
                 "title": "إزالة التكرار",
-                "description": "اكتب برنامج C# يستقبل أرقام مفصولة بفاصلة ويطبعها بدون تكرار بنفس الترتيب",
-                "template": 'using System;\nusing System.Collections.Generic;\nclass Program {\n    static void Main() {\n        string s = Console.ReadLine();\n        // اكتب حلك هنا\n    }\n}',
+                "description": (
+                    "**المطلوب:** اكتب برنامج C# يحذف الأرقام المكررة ويحافظ على الترتيب.\n\n"
+                    "**مثال:** 1,2,3,2,1,4 → 1,2,3,4"
+                ),
                 "test_cases": [
                     {"input": "1,2,3,2,1,4", "output": "1,2,3,4"},
                     {"input": "5,5,5", "output": "5"},
@@ -572,8 +834,14 @@ CHALLENGES = {
         "hard": [
             {
                 "title": "الأقواس المتوازنة",
-                "description": "اكتب برنامج C# يستقبل نص فيه أقواس (){}[] ويطبع true لو متوازنة و false لو لا",
-                "template": 'using System;\nusing System.Collections.Generic;\nclass Program {\n    static void Main() {\n        string s = Console.ReadLine();\n        // اكتب حلك هنا\n    }\n}',
+                "description": (
+                    "**المطلوب:** اكتب برنامج C# يفحص توازن الأقواس.\n\n"
+                    "**التفاصيل:**\n"
+                    "• الأقواس: () {} []\n"
+                    "• متوازنة → true | غير كذا → false\n"
+                    "• فاضي = true\n\n"
+                    "**مثال:** ([{}]) → true"
+                ),
                 "test_cases": [
                     {"input": "()[]{}", "output": "true"},
                     {"input": "(]", "output": "false"},
@@ -584,9 +852,11 @@ CHALLENGES = {
                 "xp": 110
             },
             {
-                "title": "أعداد أولية",
-                "description": "اكتب برنامج C# يستقبل رقم n ويطبع الأعداد الأولية من 2 إلى n مفصولة بفاصلة",
-                "template": 'using System;\nclass Program {\n    static void Main() {\n        int n = int.Parse(Console.ReadLine());\n        // اكتب حلك هنا\n    }\n}',
+                "title": "الأعداد الأولية",
+                "description": (
+                    "**المطلوب:** اكتب برنامج C# يطبع الأعداد الأولية من 2 لـ n مفصولة بفاصلة.\n\n"
+                    "**مثال:** n=10 → 2,3,5,7"
+                ),
                 "test_cases": [
                     {"input": "10", "output": "2,3,5,7"},
                     {"input": "20", "output": "2,3,5,7,11,13,17,19"},
@@ -597,8 +867,12 @@ CHALLENGES = {
             },
             {
                 "title": "أرقام رومانية",
-                "description": "اكتب برنامج C# يستقبل رقم روماني ويطبع قيمته العددية",
-                "template": 'using System;\nusing System.Collections.Generic;\nclass Program {\n    static void Main() {\n        string s = Console.ReadLine();\n        // اكتب حلك هنا\n    }\n}',
+                "description": (
+                    "**المطلوب:** اكتب برنامج C# يحول رقم روماني لعادي.\n\n"
+                    "**الرموز:** I=1, V=5, X=10, L=50, C=100, D=500, M=1000\n"
+                    "**القاعدة:** رمز أصغر قبل أكبر = طرح\n\n"
+                    "**مثال:** MCMXCIV → 1994"
+                ),
                 "test_cases": [
                     {"input": "III", "output": "3"},
                     {"input": "IV", "output": "4"},
@@ -609,9 +883,12 @@ CHALLENGES = {
                 "xp": 105
             },
             {
-                "title": "تحويل للنظام الثنائي",
-                "description": "اكتب برنامج C# يستقبل رقم عشري ويطبعه بالنظام الثنائي بدون Convert.ToString",
-                "template": 'using System;\nclass Program {\n    static void Main() {\n        int n = int.Parse(Console.ReadLine());\n        // اكتب حلك هنا\n    }\n}',
+                "title": "التحويل للنظام الثنائي",
+                "description": (
+                    "**المطلوب:** اكتب برنامج C# يحول رقم عشري لثنائي.\n\n"
+                    "**مثال:** 10 → 1010\n"
+                    "**ملاحظة:** 0 → 0"
+                ),
                 "test_cases": [
                     {"input": "10", "output": "1010"},
                     {"input": "0", "output": "0"},
@@ -625,50 +902,64 @@ CHALLENGES = {
     }
 }
 
-BOSS_CHALLENGES = {
-    "python": [
-        {
-            "title": "🐉 التنين الخوارزمي",
-            "description": "اكتب كود يستقبل أرقام مفصولة بفاصلة ويطبع طول أطول سلسلة فرعية متزايدة",
-            "template": "s = input()\n# اكتب حلك هنا",
-            "test_cases": [
-                {"input": "10,9,2,5,3,7,101,18", "output": "4"},
-                {"input": "0,1,0,3,2,3", "output": "4"},
-                {"input": "7,7,7,7", "output": "1"},
-                {"input": "1,2,3,4,5", "output": "5"}
-            ],
-            "hp": 500, "xp_reward": 200, "coins_reward": 500
-        }
-    ],
-    "cpp": [
-        {
-            "title": "🐉 التنين الخوارزمي",
-            "description": "اكتب برنامج C++ يستقبل أرقام مفصولة بفاصلة ويطبع طول أطول سلسلة فرعية متزايدة",
-            "template": '#include <iostream>\n#include <string>\n#include <vector>\n#include <sstream>\nusing namespace std;\nint main() {\n    string s;\n    getline(cin, s);\n    // اكتب حلك هنا\n    return 0;\n}',
-            "test_cases": [
-                {"input": "10,9,2,5,3,7,101,18", "output": "4"},
-                {"input": "0,1,0,3,2,3", "output": "4"},
-                {"input": "7,7,7,7", "output": "1"},
-                {"input": "1,2,3,4,5", "output": "5"}
-            ],
-            "hp": 500, "xp_reward": 200, "coins_reward": 500
-        }
-    ],
-    "csharp": [
-        {
-            "title": "🐉 التنين الخوارزمي",
-            "description": "اكتب برنامج C# يستقبل أرقام مفصولة بفاصلة ويطبع طول أطول سلسلة فرعية متزايدة",
-            "template": 'using System;\nusing System.Linq;\nclass Program {\n    static void Main() {\n        string s = Console.ReadLine();\n        // اكتب حلك هنا\n    }\n}',
-            "test_cases": [
-                {"input": "10,9,2,5,3,7,101,18", "output": "4"},
-                {"input": "0,1,0,3,2,3", "output": "4"},
-                {"input": "7,7,7,7", "output": "1"},
-                {"input": "1,2,3,4,5", "output": "5"}
-            ],
-            "hp": 500, "xp_reward": 200, "coins_reward": 500
-        }
-    ]
-}
+BOSS_CHALLENGES = [
+    {
+        "title": "🐉 التنين الخوارزمي",
+        "description": (
+            "**المطلوب:** اكتب برنامج يجد طول أطول سلسلة فرعية متزايدة.\n\n"
+            "**التفاصيل:**\n"
+            "• البرنامج يستقبل أرقام مفصولة بفاصلة\n"
+            "• يطبع طول أطول مجموعة أرقام تقدر تختارها بالترتيب بحيث كل رقم أكبر من اللي قبله\n"
+            "• مش لازم تكون متتالية في الأصل\n\n"
+            "**مثال:** 10,9,2,5,3,7,101,18\n"
+            "أطول سلسلة متزايدة: 2,3,7,101 (طولها 4)"
+        ),
+        "test_cases": [
+            {"input": "10,9,2,5,3,7,101,18", "output": "4"},
+            {"input": "0,1,0,3,2,3", "output": "4"},
+            {"input": "7,7,7,7", "output": "1"},
+            {"input": "1,2,3,4,5", "output": "5"}
+        ],
+        "hp": 500, "xp_reward": 200, "coins_reward": 500
+    },
+    {
+        "title": "🧙‍♂️ ساحر المصفوفات",
+        "description": (
+            "**المطلوب:** اكتب برنامج يحسب مجموع القطر الرئيسي لمصفوفة.\n\n"
+            "**التفاصيل:**\n"
+            "• أول رقم في الدخل هو حجم المصفوفة n\n"
+            "• باقي الأرقام هي عناصر المصفوفة n×n بالترتيب\n"
+            "• القطر الرئيسي: العناصر [0][0], [1][1], [2][2], ...\n"
+            "• كل الأرقام مفصولة بفاصلة\n\n"
+            "**مثال:** 3,1,2,3,4,5,6,7,8,9\n"
+            "المصفوفة 3×3:\n1 2 3\n4 5 6\n7 8 9\n"
+            "القطر: 1+5+9 = 15"
+        ),
+        "test_cases": [
+            {"input": "3,1,2,3,4,5,6,7,8,9", "output": "15"},
+            {"input": "2,1,2,3,4", "output": "5"},
+            {"input": "1,5", "output": "5"}
+        ],
+        "hp": 400, "xp_reward": 150, "coins_reward": 400
+    },
+    {
+        "title": "👾 وحش البيانات",
+        "description": (
+            "**المطلوب:** اكتب برنامج يجد أكثر حرف تكراراً في النص.\n\n"
+            "**التفاصيل:**\n"
+            "• اطبع الحرف وعدد تكراراته بالشكل حرف:عدد\n"
+            "• لو تساوى حرفين في التكرار، اطبع الأول أبجدياً\n\n"
+            "**مثال:** aabbbcc → b:3"
+        ),
+        "test_cases": [
+            {"input": "aabbbcc", "output": "b:3"},
+            {"input": "hello", "output": "l:2"},
+            {"input": "aabb", "output": "a:2"},
+            {"input": "z", "output": "z:1"}
+        ],
+        "hp": 350, "xp_reward": 130, "coins_reward": 350
+    }
+]
 
 LEVEL_THRESHOLDS = [0, 50, 120, 220, 350, 520, 740, 1010, 1340, 1740, 2200, 2750, 3400, 4150, 5000, 6000, 7200, 8600, 10200, 12000, 14000]
 
@@ -690,14 +981,14 @@ def get_user(user_id):
             "xp": 0, "level": 0, "coins": 100, "solved": [], "streak": 0,
             "last_solve_date": None, "duels_won": 0, "duels_lost": 0,
             "boss_damage": 0, "badges": [], "total_solved": 0, "lang": "python",
-            "custom_title": ""
+            "custom_title": "", "xp_boost": 0, "streak_shield": False
         }
         save_data()
-    user = data["users"][uid]
-    if "lang" not in user:
-        user["lang"] = "python"
-        save_data()
-    return user
+    u = data["users"][uid]
+    for key, default in [("lang", "python"), ("custom_title", ""), ("xp_boost", 0), ("streak_shield", False), ("total_solved", 0), ("boss_damage", 0), ("badges", [])]:
+        if key not in u:
+            u[key] = default
+    return u
 
 def get_level(xp):
     level = 0
@@ -720,7 +1011,7 @@ def create_progress_bar(current, maximum, length=15):
     if maximum == 0 or maximum == float('inf'):
         filled = length
     else:
-        filled = int(length * current / maximum)
+        filled = min(int(length * current / maximum), length)
     return "█" * filled + "░" * (length - filled)
 
 def track_bot_message(channel_id, message_id):
@@ -731,10 +1022,6 @@ def track_bot_message(channel_id, message_id):
         data["bot_messages"][cid] = []
     data["bot_messages"][cid].append({"id": message_id, "time": time.time()})
     save_data()
-
-def get_user_lang(user_id):
-    user = get_user(user_id)
-    return user.get("lang", "python")
 
 async def run_code(code, test_input, lang):
     if lang == "python":
@@ -760,69 +1047,65 @@ async def run_python_code(code, test_input):
             )
         except asyncio.TimeoutError:
             process.kill()
-            return None, "⏰ انتهى الوقت! الكود أخذ أكثر من 5 ثواني"
-        if stderr.decode().strip():
-            err_text = stderr.decode().strip()
-            if "Error" in err_text or "Traceback" in err_text:
-                return None, f"❌ خطأ:\n```\n{err_text[-500:]}\n```"
+            return None, "⏰ انتهى الوقت! أكثر من 5 ثواني"
+        err = stderr.decode().strip()
+        if err and ("Error" in err or "Traceback" in err):
+            return None, f"❌ خطأ:\n```\n{err[-400:]}\n```"
         return stdout.decode().strip(), None
     except Exception as e:
-        return None, f"❌ خطأ في التشغيل: {str(e)}"
+        return None, f"❌ خطأ: {str(e)}"
 
 async def run_cpp_code(code, test_input):
     try:
         with tempfile.NamedTemporaryFile(suffix=".cpp", mode="w", delete=False, encoding="utf-8") as f:
             f.write(code)
-            src_path = f.name
-        exe_path = src_path.replace(".cpp", "")
-        compile_proc = await asyncio.create_subprocess_exec(
-            "g++", "-o", exe_path, src_path, "-std=c++17",
+            src = f.name
+        exe = src.replace(".cpp", "")
+        proc = await asyncio.create_subprocess_exec(
+            "g++", "-o", exe, src, "-std=c++17",
             stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.PIPE
         )
         try:
-            _, compile_err = await asyncio.wait_for(compile_proc.communicate(), timeout=10.0)
+            _, cerr = await asyncio.wait_for(proc.communicate(), timeout=10.0)
         except asyncio.TimeoutError:
-            compile_proc.kill()
+            proc.kill()
             return None, "⏰ انتهى وقت الكمبايل!"
-        if compile_proc.returncode != 0:
-            return None, f"❌ خطأ كمبايل:\n```\n{compile_err.decode()[-500:]}\n```"
-        run_proc = await asyncio.create_subprocess_exec(
-            exe_path,
-            stdin=asyncio.subprocess.PIPE,
-            stdout=asyncio.subprocess.PIPE,
-            stderr=asyncio.subprocess.PIPE
+        if proc.returncode != 0:
+            return None, f"❌ خطأ كمبايل:\n```\n{cerr.decode()[-400:]}\n```"
+        rproc = await asyncio.create_subprocess_exec(
+            exe, stdin=asyncio.subprocess.PIPE,
+            stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.PIPE
         )
         try:
             stdout, stderr = await asyncio.wait_for(
-                run_proc.communicate(input=test_input.encode()),
-                timeout=5.0
+                rproc.communicate(input=test_input.encode()), timeout=5.0
             )
         except asyncio.TimeoutError:
-            run_proc.kill()
+            rproc.kill()
             return None, "⏰ انتهى الوقت!"
         try:
-            os.remove(src_path)
-            os.remove(exe_path)
+            os.remove(src)
+            os.remove(exe)
         except:
             pass
-        if run_proc.returncode != 0 and stderr.decode().strip():
-            return None, f"❌ خطأ:\n```\n{stderr.decode()[-500:]}\n```"
+        if rproc.returncode != 0 and stderr.decode().strip():
+            return None, f"❌ خطأ:\n```\n{stderr.decode()[-400:]}\n```"
         return stdout.decode().strip(), None
     except FileNotFoundError:
-        return None, "❌ g++ غير مثبت على السيرفر! تواصل مع الإدارة"
+        return None, "❌ g++ مش مثبت! تواصل مع الإدارة"
     except Exception as e:
         return None, f"❌ خطأ: {str(e)}"
 
 async def run_csharp_code(code, test_input):
     try:
         with tempfile.TemporaryDirectory() as tmpdir:
-            cs_path = os.path.join(tmpdir, "Program.cs")
-            csproj_path = os.path.join(tmpdir, "proj.csproj")
-            with open(cs_path, "w", encoding="utf-8") as f:
+            cs = os.path.join(tmpdir, "Program.cs")
+            csproj = os.path.join(tmpdir, "proj.csproj")
+            with open(cs, "w", encoding="utf-8") as f:
                 f.write(code)
-            with open(csproj_path, "w") as f:
+            with open(csproj, "w") as f:
                 f.write('<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework></PropertyGroup></Project>')
-            run_proc = await asyncio.create_subprocess_exec(
+            proc = await asyncio.create_subprocess_exec(
                 "dotnet", "run", "--project", tmpdir,
                 stdin=asyncio.subprocess.PIPE,
                 stdout=asyncio.subprocess.PIPE,
@@ -830,49 +1113,18 @@ async def run_csharp_code(code, test_input):
             )
             try:
                 stdout, stderr = await asyncio.wait_for(
-                    run_proc.communicate(input=test_input.encode()),
-                    timeout=15.0
+                    proc.communicate(input=test_input.encode()), timeout=15.0
                 )
             except asyncio.TimeoutError:
-                run_proc.kill()
+                proc.kill()
                 return None, "⏰ انتهى الوقت!"
-            if run_proc.returncode != 0:
-                return None, f"❌ خطأ:\n```\n{stderr.decode()[-500:]}\n```"
+            if proc.returncode != 0:
+                return None, f"❌ خطأ:\n```\n{stderr.decode()[-400:]}\n```"
             return stdout.decode().strip(), None
     except FileNotFoundError:
-        return None, "❌ dotnet غير مثبت على السيرفر! تواصل مع الإدارة"
+        return None, "❌ dotnet مش مثبت! تواصل مع الإدارة"
     except Exception as e:
         return None, f"❌ خطأ: {str(e)}"
-
-def analyze_complexity(code):
-    tips = []
-    code_lower = code.lower()
-    loop_keywords = ["for ", "while ", "foreach "]
-    loop_count = sum(code_lower.count(k) for k in loop_keywords)
-    if loop_count >= 2:
-        lines = code.split("\n")
-        indent_levels = []
-        for line in lines:
-            for kw in loop_keywords:
-                if kw in line.lower():
-                    indent = len(line) - len(line.lstrip())
-                    indent_levels.append(indent)
-        nested = False
-        if len(indent_levels) >= 2:
-            for i in range(1, len(indent_levels)):
-                if indent_levels[i] > indent_levels[i-1]:
-                    nested = True
-                    break
-        if nested:
-            tips.append("⚠️ **التعقيد:** O(n²) - حلقات متداخلة")
-            tips.append("💡 **نصيحة:** جرب تستخدم HashMap أو Set")
-        else:
-            tips.append("📊 **التعقيد:** O(n) - ممتاز!")
-    elif loop_count >= 1:
-        tips.append("📊 **التعقيد:** O(n) تقريباً")
-    if not tips:
-        tips.append("✅ **الكود يبدو نظيف!**")
-    return "\n".join(tips)
 
 def check_badges(user):
     new_badges = []
@@ -890,40 +1142,35 @@ def check_badges(user):
         ("👑 مستوى 10", "level_10", user.get("level", 0) >= 10),
         ("🏛️ مستوى 20", "level_20", user.get("level", 0) >= 20),
     ]
-    for badge_name, badge_id, condition in checks:
-        if condition and badge_id not in badges:
-            badges.append(badge_id)
-            new_badges.append(badge_name)
+    for name, bid, cond in checks:
+        if cond and bid not in badges:
+            badges.append(bid)
+            new_badges.append(name)
     user["badges"] = badges
     return new_badges
 
 def spawn_boss():
-    lang_keys = list(BOSS_CHALLENGES.keys())
-    chosen_lang = random.choice(lang_keys)
-    boss_template = random.choice(BOSS_CHALLENGES[chosen_lang])
+    template = random.choice(BOSS_CHALLENGES)
     data["boss"] = {
-        "title": boss_template["title"],
-        "description": boss_template["description"],
-        "template": boss_template["template"],
-        "test_cases": boss_template["test_cases"],
-        "hp": boss_template["hp"],
-        "max_hp": boss_template["hp"],
-        "xp_reward": boss_template["xp_reward"],
-        "coins_reward": boss_template["coins_reward"],
-        "lang": chosen_lang,
+        "title": template["title"],
+        "description": template["description"],
+        "test_cases": template["test_cases"],
+        "hp": template["hp"],
+        "max_hp": template["hp"],
+        "xp_reward": template["xp_reward"],
+        "coins_reward": template["coins_reward"],
         "spawned": time.time()
     }
     for uid in data["users"]:
         data["users"][uid]["boss_damage"] = 0
     save_data()
 
-
 def create_main_embed(user_id=None):
     embed = discord.Embed(
         title="🤖 Code Arena",
         description=(
             "**ساحة البرمجة التنافسية!**\n\n"
-            "حل تحديات برمجية، نافس أصدقاءك، واصعد في الترتيب!\n\n"
+            "حل تحديات برمجية، نافس أصدقاءك، واصعد في الترتيب!\n"
             "━━━━━━━━━━━━━━━━━━━━━━━"
         ),
         color=discord.Color.from_rgb(88, 101, 242)
@@ -931,21 +1178,17 @@ def create_main_embed(user_id=None):
     if user_id:
         user = get_user(user_id)
         lang = user.get("lang", "python")
-        embed.add_field(name="🌐 لغتك الحالية", value=f"**{LANG_NAMES.get(lang, lang)}**", inline=False)
-    embed.add_field(name="🏆 التحديات", value="حل تحديات بـ 3 مستويات", inline=True)
+        embed.add_field(name="🌐 لغتك", value=f"**{LANG_NAMES.get(lang, lang)}**\nغيّرها من زر تغيير اللغة", inline=False)
+    embed.add_field(name="🏆 التحديات", value="سهل • متوسط • صعب", inline=True)
     embed.add_field(name="⚔️ المبارزات", value="تحدى أصدقاءك!", inline=True)
-    embed.add_field(name="🐉 البوس الأسبوعي", value="تعاونوا لهزيمة البوس!", inline=True)
-    embed.add_field(name="🏅 المتصدرين", value="شوف مين الأفضل", inline=True)
-    embed.add_field(name="🏪 المتجر", value="اشتري ألقاب وبوستات", inline=True)
-    embed.add_field(name="💰 التحويل", value="حوّل عملات لأصدقائك", inline=True)
+    embed.add_field(name="🐉 البوس", value="تعاونوا لهزيمته!", inline=True)
+    embed.add_field(name="🏅 المتصدرين", value="شوف ترتيبك", inline=True)
+    embed.add_field(name="🏪 المتجر", value="ألقاب وبوستات", inline=True)
+    embed.add_field(name="💰 التحويل", value="حوّل عملات", inline=True)
     if data.get("boss") and data["boss"].get("hp", 0) > 0:
         boss = data["boss"]
         hp_bar = create_progress_bar(boss["hp"], boss.get("max_hp", 500), 10)
-        embed.add_field(
-            name=f"🐉 بوس: {boss['title']} ({LANG_NAMES.get(boss.get('lang', 'python'), '')})",
-            value=f"{hp_bar} {boss['hp']}/{boss.get('max_hp', 500)} HP",
-            inline=False
-        )
+        embed.add_field(name=f"🐉 {boss['title']}", value=f"{hp_bar} {boss['hp']}/{boss.get('max_hp', 500)} HP", inline=False)
     embed.set_footer(text="Code Arena v3.0 | اختر من الأزرار 👇")
     return embed
 
@@ -959,14 +1202,19 @@ class SubmitCodeModal(discord.ui.Modal, title="📝 أرسل حلك"):
         self.is_duel = is_duel
         self.duel_data = duel_data
         self.is_boss = is_boss
-        self.code_input.default = challenge.get("template", "")
         lang_labels = {"python": "كود Python", "cpp": "كود C++", "csharp": "كود C#"}
-        self.code_input.label = lang_labels.get(lang, "اكتب الكود هنا")
+        self.code_input.label = lang_labels.get(lang, "الكود")
+        lang_placeholders = {
+            "python": "اكتب برنامج Python كامل هنا...\nاستخدم input() و print()",
+            "cpp": "اكتب برنامج C++ كامل هنا...\nاستخدم cin و cout",
+            "csharp": "اكتب برنامج C# كامل هنا...\nاستخدم Console.ReadLine و Console.WriteLine"
+        }
+        self.code_input.placeholder = lang_placeholders.get(lang, "اكتب الكود هنا...")
 
     code_input = discord.ui.TextInput(
-        label="اكتب الكود هنا",
+        label="الكود",
         style=discord.TextStyle.paragraph,
-        placeholder="اكتب حلك الكامل هنا...",
+        placeholder="اكتب حلك هنا...",
         required=True,
         max_length=3000
     )
@@ -994,47 +1242,51 @@ class SubmitCodeModal(discord.ui.Modal, title="📝 أرسل حلك"):
                 passed += 1
                 results.append(f"✅ Input: `{tc['input']}` → `{actual}`")
             else:
-                results.append(f"❌ Input: `{tc['input']}` → `{actual}` (المتوقع: `{expected}`)")
+                results.append(f"❌ Input: `{tc['input']}`\n   ← ناتجك: `{actual}`\n   ← المتوقع: `{expected}`")
 
         exec_time = round((time.time() - start_time) * 1000)
-
         embed = discord.Embed(color=discord.Color.green() if passed == total else discord.Color.red())
         embed.set_author(name=f"نتيجة {interaction.user.display_name}", icon_url=interaction.user.display_avatar.url)
 
         if passed == total:
+            if not self.is_duel and not self.is_boss:
+                challenge_id = f"{self.lang}_{self.difficulty}_{self.challenge['title']}"
+                if challenge_id in user.get("solved", []):
+                    embed.title = "⚠️ حليت هذا التحدي قبل كذا!"
+                    embed.description = "ما تقدر تكسب XP من نفس التحدي مرتين!\nجرب تحدي ثاني 💪"
+                    embed.color = discord.Color.orange()
+                    await interaction.response.send_message(embed=embed, ephemeral=True)
+                    return
+
             embed.title = "🎉 أحسنت! كل الاختبارات نجحت"
             embed.description = f"**{self.challenge['title']}** ({LANG_NAMES.get(self.lang, '')})\n\n" + "\n".join(results)
 
             xp_earned = self.challenge.get("xp", 50)
             coins_earned = xp_earned // 2
 
-            if user.get("xp_boost") and user["xp_boost"] > time.time():
+            if user.get("xp_boost", 0) > time.time():
                 xp_earned *= 2
-                embed.add_field(name="⚡ بوست نشط!", value="2x XP مفعل!", inline=False)
+                embed.add_field(name="⚡ بوست!", value="2x XP مفعل!", inline=False)
 
             if not self.is_duel and not self.is_boss:
                 challenge_id = f"{self.lang}_{self.difficulty}_{self.challenge['title']}"
-                if challenge_id in user["solved"]:
-                    embed.title = "⚠️ حليت هذا التحدي قبل كذا!"
-                    embed.description = f"**{self.challenge['title']}**\n\nما تقدر تكسب XP من نفس التحدي مرتين!\nجرب تحدي ثاني 💪"
-                    embed.color = discord.Color.orange()
-                    embed.add_field(name="⏱️ وقت التنفيذ", value=f"{exec_time}ms", inline=True)
-                    save_data()
-                    await interaction.response.send_message(embed=embed, ephemeral=True)
-                    return
-
                 user["solved"].append(challenge_id)
                 user["total_solved"] = user.get("total_solved", 0) + 1
 
                 today = datetime.now().strftime("%Y-%m-%d")
-                if user.get("last_solve_date") == (datetime.now() - timedelta(days=1)).strftime("%Y-%m-%d"):
+                yesterday = (datetime.now() - timedelta(days=1)).strftime("%Y-%m-%d")
+                if user.get("last_solve_date") == yesterday:
                     user["streak"] = user.get("streak", 0) + 1
                     if user["streak"] >= 3:
                         streak_bonus = min(user["streak"] * 5, 50)
                         xp_earned += streak_bonus
                         embed.add_field(name="🔥 سلسلة!", value=f"**{user['streak']} أيام**! +{streak_bonus} XP", inline=False)
                 elif user.get("last_solve_date") != today:
-                    user["streak"] = 1
+                    if user.get("streak_shield"):
+                        user["streak_shield"] = False
+                        embed.add_field(name="🛡️ حماية!", value="سلسلتك محمية!", inline=False)
+                    else:
+                        user["streak"] = 1
                 user["last_solve_date"] = today
 
                 old_level = user["level"]
@@ -1046,11 +1298,7 @@ class SubmitCodeModal(discord.ui.Modal, title="📝 أرسل حلك"):
                 embed.add_field(name="📊 المستوى", value=f"Lv.{user['level']} {get_level_title(user['level'])}", inline=True)
 
                 if user["level"] > old_level:
-                    embed.add_field(
-                        name="🎊 ترقية!",
-                        value=f"مستوى **{user['level']}** — {get_level_title(user['level'])}",
-                        inline=False
-                    )
+                    embed.add_field(name="🎊 ترقية!", value=f"مستوى **{user['level']}** — {get_level_title(user['level'])}", inline=False)
 
                 new_badges = check_badges(user)
                 if new_badges:
@@ -1061,18 +1309,15 @@ class SubmitCodeModal(discord.ui.Modal, title="📝 أرسل حلك"):
                 if data.get("boss") and data["boss"].get("hp", 0) > 0:
                     data["boss"]["hp"] = max(0, data["boss"]["hp"] - damage)
                     user["boss_damage"] = user.get("boss_damage", 0) + damage
-                    user["xp"] += xp_earned // 2
-                    user["coins"] = user.get("coins", 0) + coins_earned // 2
+                    boss_xp = xp_earned // 2
+                    boss_coins = coins_earned // 2
+                    user["xp"] += boss_xp
+                    user["coins"] = user.get("coins", 0) + boss_coins
                     user["level"] = get_level(user["xp"])
                     embed.add_field(name="⚔️ ضرر!", value=f"**-{damage} HP** | باقي: **{data['boss']['hp']} HP**", inline=False)
-                    embed.add_field(name="💫 مكافأة", value=f"+{xp_earned//2} XP | +{coins_earned//2} 🪙", inline=True)
-
+                    embed.add_field(name="💫", value=f"+{boss_xp} XP | +{boss_coins} 🪙", inline=True)
                     if data["boss"]["hp"] <= 0:
-                        embed.add_field(
-                            name="🎊🎊 البوس انهزم! 🎊🎊",
-                            value="مبروك! كل المشاركين يحصلون على مكافآت!",
-                            inline=False
-                        )
+                        embed.add_field(name="🎊🎊 البوس انهزم! 🎊🎊", value="مبروك! مكافآت للكل!", inline=False)
                         for uid, udata in data["users"].items():
                             if udata.get("boss_damage", 0) > 0:
                                 udata["xp"] += data["boss"].get("xp_reward", 200)
@@ -1090,247 +1335,213 @@ class SubmitCodeModal(discord.ui.Modal, title="📝 أرسل حلك"):
                     if len(duel["results"]) == 2:
                         await resolve_duel(interaction, duel_id)
 
-            embed.add_field(name="⏱️ وقت التنفيذ", value=f"{exec_time}ms", inline=True)
-            complexity = analyze_complexity(code)
-            if complexity:
-                embed.add_field(name="📈 تحليل", value=complexity, inline=False)
+            embed.add_field(name="⏱️", value=f"{exec_time}ms", inline=True)
         else:
             embed.title = f"❌ {passed}/{total} نجحت"
             embed.description = f"**{self.challenge['title']}** ({LANG_NAMES.get(self.lang, '')})\n\n" + "\n".join(results)
             if has_error:
                 embed.add_field(name="🐛 الخطأ", value=error_msg[:1024], inline=False)
             embed.add_field(name="⏱️", value=f"{exec_time}ms", inline=True)
-            embed.add_field(name="💡", value="راجع وحاول مرة ثانية!", inline=False)
+            embed.add_field(name="💡", value="الكود لازم يطبع الناتج بالضبط زي المتوقع.\nتأكد من الأسطر الجديدة والمسافات والفواصل.", inline=False)
 
         save_data()
         await interaction.response.send_message(embed=embed, ephemeral=True)
 
 
 class MainMenuView(discord.ui.View):
-    def __init__(self, user_id):
+    def __init__(self, uid):
         super().__init__(timeout=300)
-        self.user_id = user_id
+        self.uid = uid
+
+    async def guard(self, interaction):
+        if interaction.user.id != self.uid:
+            await interaction.response.send_message("❌ مو لك!", ephemeral=True)
+            return False
+        return True
 
     @discord.ui.button(label="🏆 التحديات", style=discord.ButtonStyle.primary, row=0)
-    async def challenges_btn(self, interaction: discord.Interaction, button: discord.ui.Button):
-        if interaction.user.id != self.user_id:
-            await interaction.response.send_message("❌ هذه القائمة مو لك!", ephemeral=True)
-            return
+    async def challenges_btn(self, interaction, button):
+        if not await self.guard(interaction): return
         await show_challenges_menu(interaction)
 
     @discord.ui.button(label="👤 ملفي", style=discord.ButtonStyle.success, row=0)
-    async def profile_btn(self, interaction: discord.Interaction, button: discord.ui.Button):
-        if interaction.user.id != self.user_id:
-            await interaction.response.send_message("❌ هذه القائمة مو لك!", ephemeral=True)
-            return
-        await show_profile(interaction, interaction.user)
+    async def profile_btn(self, interaction, button):
+        if not await self.guard(interaction): return
+        await show_profile(interaction)
 
     @discord.ui.button(label="🏅 المتصدرين", style=discord.ButtonStyle.secondary, row=0)
-    async def leaderboard_btn(self, interaction: discord.Interaction, button: discord.ui.Button):
-        if interaction.user.id != self.user_id:
-            await interaction.response.send_message("❌ هذه القائمة مو لك!", ephemeral=True)
-            return
+    async def lb_btn(self, interaction, button):
+        if not await self.guard(interaction): return
         await show_leaderboard(interaction)
 
     @discord.ui.button(label="⚔️ المبارزات", style=discord.ButtonStyle.danger, row=1)
-    async def duels_btn(self, interaction: discord.Interaction, button: discord.ui.Button):
-        if interaction.user.id != self.user_id:
-            await interaction.response.send_message("❌ هذه القائمة مو لك!", ephemeral=True)
-            return
-        await show_duels_menu(interaction)
+    async def duels_btn(self, interaction, button):
+        if not await self.guard(interaction): return
+        await show_duels_info(interaction)
 
     @discord.ui.button(label="🐉 البوس", style=discord.ButtonStyle.primary, row=1)
-    async def boss_btn(self, interaction: discord.Interaction, button: discord.ui.Button):
-        if interaction.user.id != self.user_id:
-            await interaction.response.send_message("❌ هذه القائمة مو لك!", ephemeral=True)
-            return
+    async def boss_btn(self, interaction, button):
+        if not await self.guard(interaction): return
         await show_boss_info(interaction)
 
     @discord.ui.button(label="🏪 المتجر", style=discord.ButtonStyle.success, row=1)
-    async def shop_btn(self, interaction: discord.Interaction, button: discord.ui.Button):
-        if interaction.user.id != self.user_id:
-            await interaction.response.send_message("❌ هذه القائمة مو لك!", ephemeral=True)
-            return
+    async def shop_btn(self, interaction, button):
+        if not await self.guard(interaction): return
         await show_shop(interaction)
 
     @discord.ui.button(label="💰 تحويل", style=discord.ButtonStyle.secondary, row=2)
-    async def transfer_btn(self, interaction: discord.Interaction, button: discord.ui.Button):
-        if interaction.user.id != self.user_id:
-            await interaction.response.send_message("❌ هذه القائمة مو لك!", ephemeral=True)
-            return
-        modal = TransferModal()
-        await interaction.response.send_modal(modal)
+    async def transfer_btn(self, interaction, button):
+        if not await self.guard(interaction): return
+        await interaction.response.send_modal(TransferModal())
 
     @discord.ui.button(label="🌐 تغيير اللغة", style=discord.ButtonStyle.secondary, row=2)
-    async def lang_btn(self, interaction: discord.Interaction, button: discord.ui.Button):
-        if interaction.user.id != self.user_id:
-            await interaction.response.send_message("❌ هذه القائمة مو لك!", ephemeral=True)
-            return
+    async def lang_btn(self, interaction, button):
+        if not await self.guard(interaction): return
         await show_lang_select(interaction)
 
     @discord.ui.button(label="📖 المساعدة", style=discord.ButtonStyle.secondary, row=2)
-    async def help_btn(self, interaction: discord.Interaction, button: discord.ui.Button):
-        if interaction.user.id != self.user_id:
-            await interaction.response.send_message("❌ هذه القائمة مو لك!", ephemeral=True)
-            return
+    async def help_btn(self, interaction, button):
+        if not await self.guard(interaction): return
         await show_help(interaction)
 
 
-class LangSelectView(discord.ui.View):
-    def __init__(self, user_id):
-        super().__init__(timeout=120)
-        self.user_id = user_id
-
-    @discord.ui.button(label="🐍 Python", style=discord.ButtonStyle.success)
-    async def python_btn(self, interaction: discord.Interaction, button: discord.ui.Button):
-        if interaction.user.id != self.user_id:
-            await interaction.response.send_message("❌ مو لك!", ephemeral=True)
-            return
-        user = get_user(interaction.user.id)
-        user["lang"] = "python"
-        save_data()
-        embed = create_main_embed(interaction.user.id)
-        embed.add_field(name="✅ تم!", value="تم تغيير اللغة لـ **🐍 Python**", inline=False)
-        await interaction.response.edit_message(embed=embed, view=MainMenuView(self.user_id))
-
-    @discord.ui.button(label="⚙️ C++", style=discord.ButtonStyle.primary)
-    async def cpp_btn(self, interaction: discord.Interaction, button: discord.ui.Button):
-        if interaction.user.id != self.user_id:
-            await interaction.response.send_message("❌ مو لك!", ephemeral=True)
-            return
-        user = get_user(interaction.user.id)
-        user["lang"] = "cpp"
-        save_data()
-        embed = create_main_embed(interaction.user.id)
-        embed.add_field(name="✅ تم!", value="تم تغيير اللغة لـ **⚙️ C++**", inline=False)
-        await interaction.response.edit_message(embed=embed, view=MainMenuView(self.user_id))
-
-    @discord.ui.button(label="🟣 C#", style=discord.ButtonStyle.danger)
-    async def csharp_btn(self, interaction: discord.Interaction, button: discord.ui.Button):
-        if interaction.user.id != self.user_id:
-            await interaction.response.send_message("❌ مو لك!", ephemeral=True)
-            return
-        user = get_user(interaction.user.id)
-        user["lang"] = "csharp"
-        save_data()
-        embed = create_main_embed(interaction.user.id)
-        embed.add_field(name="✅ تم!", value="تم تغيير اللغة لـ **🟣 C#**", inline=False)
-        await interaction.response.edit_message(embed=embed, view=MainMenuView(self.user_id))
-
-    @discord.ui.button(label="🔙 رجوع", style=discord.ButtonStyle.secondary)
-    async def back_btn(self, interaction: discord.Interaction, button: discord.ui.Button):
-        if interaction.user.id != self.user_id:
-            await interaction.response.send_message("❌ مو لك!", ephemeral=True)
-            return
-        embed = create_main_embed(interaction.user.id)
-        await interaction.response.edit_message(embed=embed, view=MainMenuView(self.user_id))
-
-
 class ChallengesMenuView(discord.ui.View):
-    def __init__(self, user_id):
+    def __init__(self, uid):
         super().__init__(timeout=300)
-        self.user_id = user_id
+        self.uid = uid
+
+    async def guard(self, interaction):
+        if interaction.user.id != self.uid:
+            await interaction.response.send_message("❌ مو لك!", ephemeral=True)
+            return False
+        return True
 
     @discord.ui.button(label="🟢 سهل", style=discord.ButtonStyle.success)
-    async def easy_btn(self, interaction: discord.Interaction, button: discord.ui.Button):
-        if interaction.user.id != self.user_id:
-            await interaction.response.send_message("❌ مو لك!", ephemeral=True)
-            return
+    async def easy(self, interaction, button):
+        if not await self.guard(interaction): return
         await show_challenge(interaction, "easy")
 
     @discord.ui.button(label="🟡 متوسط", style=discord.ButtonStyle.primary)
-    async def medium_btn(self, interaction: discord.Interaction, button: discord.ui.Button):
-        if interaction.user.id != self.user_id:
-            await interaction.response.send_message("❌ مو لك!", ephemeral=True)
-            return
+    async def medium(self, interaction, button):
+        if not await self.guard(interaction): return
         await show_challenge(interaction, "medium")
 
     @discord.ui.button(label="🔴 صعب", style=discord.ButtonStyle.danger)
-    async def hard_btn(self, interaction: discord.Interaction, button: discord.ui.Button):
-        if interaction.user.id != self.user_id:
-            await interaction.response.send_message("❌ مو لك!", ephemeral=True)
-            return
+    async def hard(self, interaction, button):
+        if not await self.guard(interaction): return
         await show_challenge(interaction, "hard")
 
     @discord.ui.button(label="📅 تحدي اليوم", style=discord.ButtonStyle.secondary)
-    async def daily_btn(self, interaction: discord.Interaction, button: discord.ui.Button):
-        if interaction.user.id != self.user_id:
-            await interaction.response.send_message("❌ مو لك!", ephemeral=True)
-            return
+    async def daily(self, interaction, button):
+        if not await self.guard(interaction): return
         await show_daily_challenge(interaction)
 
     @discord.ui.button(label="🔙 رجوع", style=discord.ButtonStyle.secondary)
-    async def back_btn(self, interaction: discord.Interaction, button: discord.ui.Button):
-        if interaction.user.id != self.user_id:
-            await interaction.response.send_message("❌ مو لك!", ephemeral=True)
-            return
-        embed = create_main_embed(interaction.user.id)
-        await interaction.response.edit_message(embed=embed, view=MainMenuView(self.user_id))
+    async def back(self, interaction, button):
+        if not await self.guard(interaction): return
+        await interaction.response.edit_message(embed=create_main_embed(self.uid), view=MainMenuView(self.uid))
 
 
 class ChallengeView(discord.ui.View):
-    def __init__(self, challenge, difficulty, lang, user_id):
+    def __init__(self, challenge, difficulty, lang, uid):
         super().__init__(timeout=300)
         self.challenge = challenge
         self.difficulty = difficulty
         self.lang = lang
-        self.user_id = user_id
+        self.uid = uid
 
-    @discord.ui.button(label="📝 أرسل حلك", style=discord.ButtonStyle.success, emoji="💻")
-    async def submit_btn(self, interaction: discord.Interaction, button: discord.ui.Button):
-        if interaction.user.id != self.user_id:
+    @discord.ui.button(label="📝 أرسل حلك", style=discord.ButtonStyle.success)
+    async def submit(self, interaction, button):
+        if interaction.user.id != self.uid:
             await interaction.response.send_message("❌ مو لك!", ephemeral=True)
             return
-        modal = SubmitCodeModal(self.challenge, self.difficulty, self.lang)
-        await interaction.response.send_modal(modal)
+        await interaction.response.send_modal(
+            SubmitCodeModal(self.challenge, self.difficulty, self.lang)
+        )
 
     @discord.ui.button(label="🔄 تحدي ثاني", style=discord.ButtonStyle.primary)
-    async def another_btn(self, interaction: discord.Interaction, button: discord.ui.Button):
-        if interaction.user.id != self.user_id:
+    async def another(self, interaction, button):
+        if interaction.user.id != self.uid:
             await interaction.response.send_message("❌ مو لك!", ephemeral=True)
             return
         await show_challenge(interaction, self.difficulty)
 
     @discord.ui.button(label="🔙 رجوع", style=discord.ButtonStyle.secondary)
-    async def back_btn(self, interaction: discord.Interaction, button: discord.ui.Button):
-        if interaction.user.id != self.user_id:
+    async def back(self, interaction, button):
+        if interaction.user.id != self.uid:
             await interaction.response.send_message("❌ مو لك!", ephemeral=True)
             return
         await show_challenges_menu(interaction)
 
 
-class BossAttackView(discord.ui.View):
-    def __init__(self, user_id):
-        super().__init__(timeout=300)
-        self.user_id = user_id
+class LangSelectView(discord.ui.View):
+    def __init__(self, uid):
+        super().__init__(timeout=120)
+        self.uid = uid
 
-    @discord.ui.button(label="⚔️ هاجم البوس!", style=discord.ButtonStyle.danger, emoji="🗡️")
-    async def attack_btn(self, interaction: discord.Interaction, button: discord.ui.Button):
-        if interaction.user.id != self.user_id:
+    async def set_lang(self, interaction, lang_key):
+        if interaction.user.id != self.uid:
+            await interaction.response.send_message("❌ مو لك!", ephemeral=True)
+            return
+        user = get_user(interaction.user.id)
+        user["lang"] = lang_key
+        save_data()
+        embed = create_main_embed(self.uid)
+        embed.add_field(name="✅", value=f"تم التغيير لـ **{LANG_NAMES[lang_key]}**", inline=False)
+        await interaction.response.edit_message(embed=embed, view=MainMenuView(self.uid))
+
+    @discord.ui.button(label="🐍 Python", style=discord.ButtonStyle.success)
+    async def py(self, interaction, button):
+        await self.set_lang(interaction, "python")
+
+    @discord.ui.button(label="⚙️ C++", style=discord.ButtonStyle.primary)
+    async def cpp(self, interaction, button):
+        await self.set_lang(interaction, "cpp")
+
+    @discord.ui.button(label="🟣 C#", style=discord.ButtonStyle.danger)
+    async def cs(self, interaction, button):
+        await self.set_lang(interaction, "csharp")
+
+    @discord.ui.button(label="🔙 رجوع", style=discord.ButtonStyle.secondary)
+    async def back(self, interaction, button):
+        if interaction.user.id != self.uid:
+            await interaction.response.send_message("❌ مو لك!", ephemeral=True)
+            return
+        await interaction.response.edit_message(embed=create_main_embed(self.uid), view=MainMenuView(self.uid))
+
+
+class BossAttackView(discord.ui.View):
+    def __init__(self, uid):
+        super().__init__(timeout=300)
+        self.uid = uid
+
+    @discord.ui.button(label="⚔️ هاجم البوس!", style=discord.ButtonStyle.danger)
+    async def attack(self, interaction, button):
+        if interaction.user.id != self.uid:
             await interaction.response.send_message("❌ مو لك!", ephemeral=True)
             return
         if not data.get("boss") or data["boss"].get("hp", 0) <= 0:
             await interaction.response.send_message("❌ ما في بوس حالياً!", ephemeral=True)
             return
         boss = data["boss"]
-        boss_lang = boss.get("lang", "python")
+        user = get_user(interaction.user.id)
+        lang = user.get("lang", "python")
         challenge = {
             "title": boss["title"],
             "description": boss["description"],
-            "template": boss.get("template", ""),
             "test_cases": boss["test_cases"],
             "xp": boss.get("xp_reward", 200)
         }
-        modal = SubmitCodeModal(challenge, "boss", boss_lang, is_boss=True)
-        await interaction.response.send_modal(modal)
+        await interaction.response.send_modal(
+            SubmitCodeModal(challenge, "boss", lang, is_boss=True)
+        )
 
     @discord.ui.button(label="🔙 رجوع", style=discord.ButtonStyle.secondary)
-    async def back_btn(self, interaction: discord.Interaction, button: discord.ui.Button):
-        if interaction.user.id != self.user_id:
+    async def back(self, interaction, button):
+        if interaction.user.id != self.uid:
             await interaction.response.send_message("❌ مو لك!", ephemeral=True)
             return
-        embed = create_main_embed(interaction.user.id)
-        await interaction.response.edit_message(embed=embed, view=MainMenuView(self.user_id))
+        await interaction.response.edit_message(embed=create_main_embed(self.uid), view=MainMenuView(self.uid))
 
 
 class DuelRequestView(discord.ui.View):
@@ -1340,28 +1551,16 @@ class DuelRequestView(discord.ui.View):
         self.opponent = opponent
 
     @discord.ui.button(label="✅ أقبل!", style=discord.ButtonStyle.success)
-    async def accept_btn(self, interaction: discord.Interaction, button: discord.ui.Button):
+    async def accept(self, interaction, button):
         if interaction.user.id != self.opponent.id:
-            await interaction.response.send_message("❌ هذا التحدي مو لك!", ephemeral=True)
+            await interaction.response.send_message("❌ مو لك!", ephemeral=True)
             return
-
-        challenger_lang = get_user_lang(self.challenger.id)
-        opponent_lang = get_user_lang(self.opponent.id)
-
-        common_langs = set()
-        for lang in ["python", "cpp", "csharp"]:
-            if lang in CHALLENGES:
-                common_langs.add(lang)
-
-        duel_lang = "python"
-        if challenger_lang == opponent_lang and challenger_lang in common_langs:
-            duel_lang = challenger_lang
-
-        all_diffs = ["easy", "medium"]
-        chosen_diff = random.choice(all_diffs)
+        c_lang = get_user(self.challenger.id).get("lang", "python")
+        o_lang = get_user(self.opponent.id).get("lang", "python")
+        duel_lang = c_lang if c_lang == o_lang else "python"
         lang_challenges = CHALLENGES.get(duel_lang, CHALLENGES["python"])
-        challenge = random.choice(lang_challenges.get(chosen_diff, lang_challenges["easy"]))
-
+        pool = lang_challenges.get("easy", []) + lang_challenges.get("medium", [])
+        challenge = random.choice(pool)
         duel_id = f"duel_{self.challenger.id}_{self.opponent.id}_{int(time.time())}"
         data.setdefault("duels", {})[duel_id] = {
             "challenger": str(self.challenger.id),
@@ -1372,109 +1571,102 @@ class DuelRequestView(discord.ui.View):
             "time": time.time()
         }
         save_data()
-
         embed = discord.Embed(
-            title=f"⚔️ مبارزة: {self.challenger.display_name} ضد {self.opponent.display_name}",
+            title=f"⚔️ {self.challenger.display_name} ضد {self.opponent.display_name}",
             color=discord.Color.red()
         )
         embed.add_field(name="📋 التحدي", value=f"**{challenge['title']}**", inline=False)
-        embed.add_field(name="📝 الوصف", value=challenge["description"], inline=False)
-        embed.add_field(name="🌐 اللغة", value=LANG_NAMES.get(duel_lang, duel_lang), inline=True)
+        desc = challenge["description"]
+        if len(desc) > 900:
+            desc = desc[:900] + "..."
+        embed.add_field(name="📝 الوصف", value=desc, inline=False)
+        embed.add_field(name="🌐", value=LANG_NAMES.get(duel_lang, duel_lang), inline=True)
         embed.add_field(name="🧪 مثال", value=f"Input: `{challenge['test_cases'][0]['input']}`\nOutput: `{challenge['test_cases'][0]['output']}`", inline=False)
-
         view = DuelChallengeView(challenge, duel_id, self.challenger.id, self.opponent.id, duel_lang)
         await interaction.response.edit_message(embed=embed, view=view)
 
     @discord.ui.button(label="❌ أرفض", style=discord.ButtonStyle.danger)
-    async def decline_btn(self, interaction: discord.Interaction, button: discord.ui.Button):
+    async def decline(self, interaction, button):
         if interaction.user.id != self.opponent.id:
             await interaction.response.send_message("❌ مو لك!", ephemeral=True)
             return
-        embed = discord.Embed(
-            title="❌ المبارزة مرفوضة",
-            description=f"**{self.opponent.display_name}** رفض تحدي **{self.challenger.display_name}**",
-            color=discord.Color.grey()
-        )
+        embed = discord.Embed(title="❌ مرفوض", description=f"**{self.opponent.display_name}** رفض التحدي", color=discord.Color.grey())
         await interaction.response.edit_message(embed=embed, view=None)
 
 
 class DuelChallengeView(discord.ui.View):
-    def __init__(self, challenge, duel_id, challenger_id, opponent_id, lang):
+    def __init__(self, challenge, duel_id, cid, oid, lang):
         super().__init__(timeout=300)
         self.challenge = challenge
         self.duel_id = duel_id
-        self.challenger_id = challenger_id
-        self.opponent_id = opponent_id
+        self.cid = cid
+        self.oid = oid
         self.lang = lang
 
-    @discord.ui.button(label="📝 أرسل حلك", style=discord.ButtonStyle.success, emoji="⚔️")
-    async def submit_btn(self, interaction: discord.Interaction, button: discord.ui.Button):
+    @discord.ui.button(label="📝 أرسل حلك", style=discord.ButtonStyle.success)
+    async def submit(self, interaction, button):
         uid = str(interaction.user.id)
-        if uid != str(self.challenger_id) and uid != str(self.opponent_id):
+        if uid != str(self.cid) and uid != str(self.oid):
             await interaction.response.send_message("❌ مو لك!", ephemeral=True)
             return
         if self.duel_id in data.get("duels", {}) and uid in data["duels"][self.duel_id].get("results", {}):
             await interaction.response.send_message("❌ سلمت حلك بالفعل!", ephemeral=True)
             return
-        duel_data = {"duel_id": self.duel_id}
-        modal = SubmitCodeModal(self.challenge, "medium", self.lang, is_duel=True, duel_data=duel_data)
-        await interaction.response.send_modal(modal)
+        await interaction.response.send_modal(
+            SubmitCodeModal(self.challenge, "medium", self.lang, is_duel=True, duel_data={"duel_id": self.duel_id})
+        )
 
 
 class ShopView(discord.ui.View):
-    def __init__(self, user_id):
+    def __init__(self, uid):
         super().__init__(timeout=300)
-        self.user_id = user_id
+        self.uid = uid
 
-    @discord.ui.button(label="🎨 لقب مخصص - 200🪙", style=discord.ButtonStyle.primary)
-    async def title_btn(self, interaction: discord.Interaction, button: discord.ui.Button):
-        if interaction.user.id != self.user_id:
+    async def guard(self, interaction):
+        if interaction.user.id != self.uid:
             await interaction.response.send_message("❌ مو لك!", ephemeral=True)
-            return
-        modal = BuyTitleModal()
-        await interaction.response.send_modal(modal)
+            return False
+        return True
+
+    @discord.ui.button(label="🎨 لقب - 200🪙", style=discord.ButtonStyle.primary)
+    async def title_btn(self, interaction, button):
+        if not await self.guard(interaction): return
+        await interaction.response.send_modal(BuyTitleModal())
 
     @discord.ui.button(label="⚡ 2x XP ساعة - 300🪙", style=discord.ButtonStyle.success)
-    async def boost_btn(self, interaction: discord.Interaction, button: discord.ui.Button):
-        if interaction.user.id != self.user_id:
-            await interaction.response.send_message("❌ مو لك!", ephemeral=True)
-            return
+    async def boost_btn(self, interaction, button):
+        if not await self.guard(interaction): return
         user = get_user(interaction.user.id)
         if user.get("coins", 0) < 300:
-            await interaction.response.send_message("❌ ما عندك عملات كافية!", ephemeral=True)
+            await interaction.response.send_message("❌ عملات مش كافية!", ephemeral=True)
             return
         user["coins"] -= 300
         user["xp_boost"] = time.time() + 3600
         save_data()
-        await interaction.response.send_message(embed=discord.Embed(title="✅ تم!", description="⚡ 2x XP لمدة ساعة!", color=discord.Color.green()), ephemeral=True)
+        await interaction.response.send_message("✅ ⚡ 2x XP لمدة ساعة!", ephemeral=True)
 
-    @discord.ui.button(label="🛡️ حماية السلسلة - 150🪙", style=discord.ButtonStyle.secondary)
-    async def shield_btn(self, interaction: discord.Interaction, button: discord.ui.Button):
-        if interaction.user.id != self.user_id:
-            await interaction.response.send_message("❌ مو لك!", ephemeral=True)
-            return
+    @discord.ui.button(label="🛡️ حماية سلسلة - 150🪙", style=discord.ButtonStyle.secondary)
+    async def shield_btn(self, interaction, button):
+        if not await self.guard(interaction): return
         user = get_user(interaction.user.id)
         if user.get("coins", 0) < 150:
-            await interaction.response.send_message("❌ ما عندك عملات كافية!", ephemeral=True)
+            await interaction.response.send_message("❌ عملات مش كافية!", ephemeral=True)
             return
         user["coins"] -= 150
         user["streak_shield"] = True
         save_data()
-        await interaction.response.send_message(embed=discord.Embed(title="✅ تم!", description="🛡️ سلسلتك محمية!", color=discord.Color.green()), ephemeral=True)
+        await interaction.response.send_message("✅ 🛡️ سلسلتك محمية!", ephemeral=True)
 
     @discord.ui.button(label="🔙 رجوع", style=discord.ButtonStyle.secondary)
-    async def back_btn(self, interaction: discord.Interaction, button: discord.ui.Button):
-        if interaction.user.id != self.user_id:
-            await interaction.response.send_message("❌ مو لك!", ephemeral=True)
-            return
-        embed = create_main_embed(interaction.user.id)
-        await interaction.response.edit_message(embed=embed, view=MainMenuView(self.user_id))
+    async def back(self, interaction, button):
+        if not await self.guard(interaction): return
+        await interaction.response.edit_message(embed=create_main_embed(self.uid), view=MainMenuView(self.uid))
 
 
-class BuyTitleModal(discord.ui.Modal, title="🎨 اشتري لقب"):
+class BuyTitleModal(discord.ui.Modal, title="🎨 لقب مخصص"):
     title_input = discord.ui.TextInput(label="اللقب", style=discord.TextStyle.short, placeholder="مثال: ملك الخوارزميات", max_length=30)
 
-    async def on_submit(self, interaction: discord.Interaction):
+    async def on_submit(self, interaction):
         user = get_user(interaction.user.id)
         if user.get("coins", 0) < 200:
             await interaction.response.send_message("❌ تحتاج 200🪙!", ephemeral=True)
@@ -1482,14 +1674,14 @@ class BuyTitleModal(discord.ui.Modal, title="🎨 اشتري لقب"):
         user["coins"] -= 200
         user["custom_title"] = self.title_input.value
         save_data()
-        await interaction.response.send_message(embed=discord.Embed(title="✅ تم!", description=f"🎨 لقبك: **{self.title_input.value}**", color=discord.Color.green()), ephemeral=True)
+        await interaction.response.send_message(f"✅ لقبك: **{self.title_input.value}**", ephemeral=True)
 
 
 class TransferModal(discord.ui.Modal, title="💰 تحويل عملات"):
-    user_input = discord.ui.TextInput(label="ID المستخدم", style=discord.TextStyle.short, placeholder="123456789")
+    user_input = discord.ui.TextInput(label="ID المستخدم أو الاسم", style=discord.TextStyle.short, placeholder="123456789")
     amount_input = discord.ui.TextInput(label="المبلغ", style=discord.TextStyle.short, placeholder="50")
 
-    async def on_submit(self, interaction: discord.Interaction):
+    async def on_submit(self, interaction):
         sender = get_user(interaction.user.id)
         try:
             amount = int(self.amount_input.value)
@@ -1504,17 +1696,18 @@ class TransferModal(discord.ui.Modal, title="💰 تحويل عملات"):
             return
         target_text = self.user_input.value.strip()
         target_id = None
-        mention_match = re.search(r'(\d{17,20})', target_text)
-        if mention_match:
-            target_id = int(mention_match.group(1))
+        match = re.search(r'(\d{17,20})', target_text)
+        if match:
+            target_id = int(match.group(1))
         else:
             try:
                 target_id = int(target_text)
             except ValueError:
-                for member in interaction.guild.members:
-                    if member.name.lower() == target_text.lower() or member.display_name.lower() == target_text.lower():
-                        target_id = member.id
-                        break
+                if interaction.guild:
+                    for m in interaction.guild.members:
+                        if m.name.lower() == target_text.lower() or m.display_name.lower() == target_text.lower():
+                            target_id = m.id
+                            break
         if not target_id:
             await interaction.response.send_message("❌ ما لقيت المستخدم!", ephemeral=True)
             return
@@ -1525,21 +1718,21 @@ class TransferModal(discord.ui.Modal, title="💰 تحويل عملات"):
         sender["coins"] -= amount
         receiver["coins"] = receiver.get("coins", 0) + amount
         save_data()
-        target_member = interaction.guild.get_member(target_id)
-        target_name = target_member.display_name if target_member else f"User#{target_id}"
-        embed = discord.Embed(title="✅ تم التحويل!", description=f"💰 **{amount}🪙** → **{target_name}**\nرصيدك: **{sender['coins']}🪙**", color=discord.Color.green())
-        await interaction.response.send_message(embed=embed, ephemeral=True)
+        target_member = interaction.guild.get_member(target_id) if interaction.guild else None
+        tname = target_member.display_name if target_member else str(target_id)
+        await interaction.response.send_message(f"✅ **{amount}🪙** → **{tname}**\nرصيدك: **{sender['coins']}🪙**", ephemeral=True)
 
 
 async def show_lang_select(interaction):
     user = get_user(interaction.user.id)
-    current_lang = user.get("lang", "python")
+    current = user.get("lang", "python")
     embed = discord.Embed(
         title="🌐 اختر لغة البرمجة",
-        description=f"لغتك الحالية: **{LANG_NAMES.get(current_lang, current_lang)}**\n\n"
+        description=f"لغتك الحالية: **{LANG_NAMES.get(current, current)}**\n\n"
                     f"🐍 **Python** — سهلة ومناسبة للمبتدئين\n"
                     f"⚙️ **C++** — سريعة وقوية\n"
-                    f"🟣 **C#** — لغة مايكروسوفت",
+                    f"🟣 **C#** — لغة مايكروسوفت\n\n"
+                    f"**ملاحظة:** التحديات والأسئلة تختلف حسب اللغة",
         color=discord.Color.blue()
     )
     await interaction.response.edit_message(embed=embed, view=LangSelectView(interaction.user.id))
@@ -1548,23 +1741,20 @@ async def show_lang_select(interaction):
 async def show_challenges_menu(interaction):
     user = get_user(interaction.user.id)
     lang = user.get("lang", "python")
-    lang_challenges = CHALLENGES.get(lang, CHALLENGES["python"])
-    easy_count = len(lang_challenges.get("easy", []))
-    med_count = len(lang_challenges.get("medium", []))
-    hard_count = len(lang_challenges.get("hard", []))
-    solved_count = len([s for s in user.get("solved", []) if s.startswith(lang)])
-    total_available = easy_count + med_count + hard_count
+    lc = CHALLENGES.get(lang, CHALLENGES["python"])
+    solved = [s for s in user.get("solved", []) if s.startswith(lang)]
+    total_avail = sum(len(lc.get(d, [])) for d in ["easy", "medium", "hard"])
 
     embed = discord.Embed(
         title=f"🏆 التحديات — {LANG_NAMES.get(lang, lang)}",
         description=(
             f"اختر مستوى الصعوبة:\n\n"
-            f"🟢 **سهل** — {easy_count} تحديات (+20-35 XP)\n"
-            f"🟡 **متوسط** — {med_count} تحديات (+55-65 XP)\n"
-            f"🔴 **صعب** — {hard_count} تحديات (+90-110 XP)\n"
+            f"🟢 **سهل** — {len(lc.get('easy', []))} تحديات (+20-35 XP)\n"
+            f"🟡 **متوسط** — {len(lc.get('medium', []))} تحديات (+50-65 XP)\n"
+            f"🔴 **صعب** — {len(lc.get('hard', []))} تحديات (+90-110 XP)\n"
             f"📅 **تحدي اليوم** — مكافأة 1.5x!\n\n"
             f"━━━━━━━━━━━━━━━━━━━━━━━\n"
-            f"✅ حليت: **{solved_count}/{total_available}** في {LANG_NAMES.get(lang, lang)}"
+            f"✅ حليت: **{len(solved)}/{total_avail}** في {LANG_NAMES.get(lang, lang)}"
         ),
         color=discord.Color.gold()
     )
@@ -1574,308 +1764,242 @@ async def show_challenges_menu(interaction):
 async def show_challenge(interaction, difficulty):
     user = get_user(interaction.user.id)
     lang = user.get("lang", "python")
-    lang_challenges = CHALLENGES.get(lang, CHALLENGES["python"])
+    lc = CHALLENGES.get(lang, CHALLENGES["python"])
 
-    if difficulty not in lang_challenges or not lang_challenges[difficulty]:
-        await interaction.response.send_message(f"❌ ما في تحديات {difficulty} لـ {LANG_NAMES.get(lang, lang)} حالياً!", ephemeral=True)
+    if difficulty not in lc or not lc[difficulty]:
+        await interaction.response.send_message("❌ ما في تحديات لهذا المستوى!", ephemeral=True)
         return
 
-    available = lang_challenges[difficulty]
-    unsolved = [c for c in available if f"{lang}_{difficulty}_{c['title']}" not in user.get("solved", [])]
+    unsolved = [c for c in lc[difficulty] if f"{lang}_{difficulty}_{c['title']}" not in user.get("solved", [])]
 
     if not unsolved:
         embed = discord.Embed(
             title="🎉 حليت كل التحديات!",
-            description=f"ما في تحديات جديدة في مستوى **{difficulty}** لـ **{LANG_NAMES.get(lang, lang)}**!\nجرب مستوى ثاني أو لغة ثانية 💪",
+            description=f"ما في تحديات جديدة في **{difficulty}** لـ **{LANG_NAMES.get(lang, lang)}**!\nجرب مستوى ثاني أو لغة ثانية 💪",
             color=discord.Color.gold()
         )
         await interaction.response.edit_message(embed=embed, view=ChallengesMenuView(interaction.user.id))
         return
 
     challenge = random.choice(unsolved)
-    diff_map = {"easy": "🟢 سهل", "medium": "🟡 متوسط", "hard": "🔴 صعب"}
-    color_map = {"easy": discord.Color.green(), "medium": discord.Color.gold(), "hard": discord.Color.red()}
+    diff_labels = {"easy": "🟢 سهل", "medium": "🟡 متوسط", "hard": "🔴 صعب"}
+    diff_colors = {"easy": discord.Color.green(), "medium": discord.Color.gold(), "hard": discord.Color.red()}
 
     embed = discord.Embed(
-        title=f"{diff_map[difficulty]} | {challenge['title']}",
-        description=f"**{LANG_NAMES.get(lang, lang)}**\n\n{challenge['description']}",
-        color=color_map[difficulty]
+        title=f"{diff_labels[difficulty]} | {challenge['title']}",
+        color=diff_colors[difficulty]
     )
-    embed.add_field(
-        name="🧪 أمثلة",
-        value="\n".join([f"Input: `{tc['input']}` → Output: `{tc['output']}`" for tc in challenge["test_cases"][:2]]),
-        inline=False
-    )
+
+    desc = challenge["description"]
+    if len(desc) > 1800:
+        desc = desc[:1800] + "..."
+    embed.description = f"**{LANG_NAMES.get(lang, lang)}**\n\n{desc}"
+
+    examples = "\n".join([f"▸ Input: `{tc['input']}` → Output: `{tc['output']}`" for tc in challenge["test_cases"][:3]])
+    embed.add_field(name="🧪 أمثلة", value=examples, inline=False)
     embed.add_field(name="💫 المكافأة", value=f"+{challenge['xp']} XP | +{challenge['xp']//2} 🪙", inline=True)
-    embed.add_field(name="🧪 اختبارات", value=f"{len(challenge['test_cases'])}", inline=True)
+    embed.add_field(name="🧪 عدد الاختبارات", value=f"{len(challenge['test_cases'])}", inline=True)
+    embed.set_footer(text="اضغط 'أرسل حلك' واكتب البرنامج الكامل | أي طريقة حل مقبولة ما دام الناتج صحيح ✅")
 
-    template = challenge.get("template", "")
-    if template:
-        display_template = template[:300] + "..." if len(template) > 300 else template
-        lang_code = {"python": "python", "cpp": "cpp", "csharp": "csharp"}.get(lang, "")
-        embed.add_field(name="📝 القالب", value=f"```{lang_code}\n{display_template}\n```", inline=False)
-
-    view = ChallengeView(challenge, difficulty, lang, interaction.user.id)
-    await interaction.response.edit_message(embed=embed, view=view)
+    await interaction.response.edit_message(embed=embed, view=ChallengeView(challenge, difficulty, lang, interaction.user.id))
 
 
 async def show_daily_challenge(interaction):
     user = get_user(interaction.user.id)
     lang = user.get("lang", "python")
     today = datetime.now().strftime("%Y-%m-%d")
+    daily_key = f"daily_{lang}_{today}"
 
-    daily_key = f"daily_{lang}"
-    if data.get("last_challenge_date") != today or not data.get(daily_key):
-        lang_challenges = CHALLENGES.get(lang, CHALLENGES["python"])
-        all_c = []
-        for diff, challs in lang_challenges.items():
-            for c in challs:
-                all_c.append((diff, c))
-        if all_c:
-            diff, challenge = random.choice(all_c)
-            data[daily_key] = {"difficulty": diff, "challenge": challenge}
-            data["last_challenge_date"] = today
+    if not data.get(daily_key):
+        lc = CHALLENGES.get(lang, CHALLENGES["python"])
+        pool = []
+        for d, cs in lc.items():
+            for c in cs:
+                pool.append((d, c))
+        if pool:
+            d, c = random.choice(pool)
+            data[daily_key] = {"difficulty": d, "challenge": c}
             save_data()
 
     dc = data.get(daily_key)
     if not dc:
-        await interaction.response.send_message("❌ ما في تحدي يومي حالياً!", ephemeral=True)
+        await interaction.response.send_message("❌ ما في تحدي يومي!", ephemeral=True)
         return
 
     challenge = dc["challenge"]
     difficulty = dc["difficulty"]
-    diff_map = {"easy": "🟢 سهل", "medium": "🟡 متوسط", "hard": "🔴 صعب"}
-    color_map = {"easy": discord.Color.green(), "medium": discord.Color.gold(), "hard": discord.Color.red()}
+    daily_id = f"{lang}_{difficulty}_{challenge['title']}"
 
-    daily_id = f"{lang}_{difficulty}_{challenge['title']}_daily_{today}"
-    already_solved = daily_id in user.get("solved", [])
-
-    bonus_xp = int(challenge["xp"] * 1.5)
-    embed = discord.Embed(
-        title=f"📅 تحدي اليوم | {diff_map[difficulty]} | {LANG_NAMES.get(lang, lang)}",
-        description=f"**{challenge['title']}**\n\n{challenge['description']}",
-        color=color_map[difficulty]
-    )
-    embed.add_field(
-        name="🧪 أمثلة",
-        value="\n".join([f"Input: `{tc['input']}` → Output: `{tc['output']}`" for tc in challenge["test_cases"][:2]]),
-        inline=False
-    )
-    embed.add_field(name="💫 مكافأة مضاعفة!", value=f"+{bonus_xp} XP | +{bonus_xp//2} 🪙", inline=True)
-
-    if already_solved:
-        embed.add_field(name="⚠️", value="حليت تحدي اليوم بالفعل! ارجع بكرة 🌅", inline=False)
-        embed.color = discord.Color.orange()
-        view = discord.ui.View(timeout=120)
-        back_btn = discord.ui.Button(label="🔙 رجوع", style=discord.ButtonStyle.secondary)
-        async def back_cb(inter):
+    if daily_id in user.get("solved", []):
+        embed = discord.Embed(
+            title="⚠️ حليت تحدي اليوم!",
+            description="ارجع بكرة لتحدي جديد! 🌅",
+            color=discord.Color.orange()
+        )
+        view = discord.ui.View(timeout=60)
+        btn = discord.ui.Button(label="🔙 رجوع", style=discord.ButtonStyle.secondary)
+        async def cb(inter):
             if inter.user.id != interaction.user.id:
                 await inter.response.send_message("❌ مو لك!", ephemeral=True)
                 return
             await show_challenges_menu(inter)
-        back_btn.callback = back_cb
-        view.add_item(back_btn)
+        btn.callback = cb
+        view.add_item(btn)
         await interaction.response.edit_message(embed=embed, view=view)
         return
 
-    daily_challenge = challenge.copy()
-    daily_challenge["xp"] = bonus_xp
-
-    class DailyChallengeView(discord.ui.View):
-        def __init__(self):
-            super().__init__(timeout=300)
-
-        @discord.ui.button(label="📝 أرسل حلك", style=discord.ButtonStyle.success)
-        async def submit_btn(self, inter, button):
-            if inter.user.id != interaction.user.id:
-                await inter.response.send_message("❌ مو لك!", ephemeral=True)
-                return
-            modal = SubmitCodeModal(daily_challenge, difficulty, lang)
-            await inter.response.send_modal(modal)
-
-        @discord.ui.button(label="🔙 رجوع", style=discord.ButtonStyle.secondary)
-        async def back_btn(self, inter, button):
-            if inter.user.id != interaction.user.id:
-                await inter.response.send_message("❌ مو لك!", ephemeral=True)
-                return
-            await show_challenges_menu(inter)
-
-    await interaction.response.edit_message(embed=embed, view=DailyChallengeView())
-
-
-async def show_profile(interaction, target_user):
-    user = get_user(target_user.id)
-    level = user["level"]
-    xp = user["xp"]
-    next_xp = xp_for_next_level(level)
-    prev_xp = LEVEL_THRESHOLDS[level] if level < len(LEVEL_THRESHOLDS) else 0
-
-    if next_xp == float('inf'):
-        progress_bar = create_progress_bar(1, 1)
-        progress_text = "MAX! 🏆"
-    else:
-        curr = xp - prev_xp
-        needed = next_xp - prev_xp
-        progress_bar = create_progress_bar(curr, needed)
-        progress_text = f"{curr}/{needed} XP"
-
-    lang = user.get("lang", "python")
-    custom_title = user.get("custom_title", "")
-    title_text = f'「{custom_title}」\n' if custom_title else ""
+    diff_labels = {"easy": "🟢 سهل", "medium": "🟡 متوسط", "hard": "🔴 صعب"}
+    bonus_xp = int(challenge["xp"] * 1.5)
 
     embed = discord.Embed(
-        title=f"👤 ملف {target_user.display_name}",
-        color=discord.Color.from_rgb(88, 101, 242)
+        title=f"📅 تحدي اليوم | {diff_labels.get(difficulty, '')} | {LANG_NAMES.get(lang, lang)}",
+        color=discord.Color.blue()
     )
-    embed.set_thumbnail(url=target_user.display_avatar.url)
-    embed.description = (
-        f"{title_text}"
-        f"**Lv.{level}** — {get_level_title(level)}\n"
-        f"{progress_bar}\n{progress_text}\n"
-        f"🌐 اللغة: **{LANG_NAMES.get(lang, lang)}**\n"
-        f"━━━━━━━━━━━━━━━━━━━━━━━"
-    )
+    desc = challenge["description"]
+    if len(desc) > 1800:
+        desc = desc[:1800] + "..."
+    embed.description = f"**{challenge['title']}**\n\n{desc}"
+    examples = "\n".join([f"▸ Input: `{tc['input']}` → Output: `{tc['output']}`" for tc in challenge["test_cases"][:3]])
+    embed.add_field(name="🧪 أمثلة", value=examples, inline=False)
+    embed.add_field(name="💫 مكافأة مضاعفة!", value=f"+{bonus_xp} XP | +{bonus_xp//2} 🪙", inline=True)
+
+    daily_c = challenge.copy()
+    daily_c["xp"] = bonus_xp
+
+    view = ChallengeView(daily_c, difficulty, lang, interaction.user.id)
+    await interaction.response.edit_message(embed=embed, view=view)
+
+
+async def show_profile(interaction):
+    user = get_user(interaction.user.id)
+    target = interaction.user
+    level = user["level"]
+    xp = user["xp"]
+    nxp = xp_for_next_level(level)
+    pxp = LEVEL_THRESHOLDS[level] if level < len(LEVEL_THRESHOLDS) else 0
+    if nxp == float('inf'):
+        pbar = create_progress_bar(1, 1)
+        ptxt = "MAX! 🏆"
+    else:
+        pbar = create_progress_bar(xp - pxp, nxp - pxp)
+        ptxt = f"{xp - pxp}/{nxp - pxp} XP"
+    lang = user.get("lang", "python")
+    ct = user.get("custom_title", "")
+    tt = f'「{ct}」\n' if ct else ""
+    embed = discord.Embed(title=f"👤 {target.display_name}", color=discord.Color.from_rgb(88, 101, 242))
+    embed.set_thumbnail(url=target.display_avatar.url)
+    embed.description = f"{tt}**Lv.{level}** {get_level_title(level)}\n{pbar}\n{ptxt}\n🌐 {LANG_NAMES.get(lang, lang)}\n━━━━━━━━━━━━━━━━━━━━━━━"
     embed.add_field(name="💫 XP", value=f"**{xp}**", inline=True)
     embed.add_field(name="🪙 عملات", value=f"**{user.get('coins', 0)}**", inline=True)
     embed.add_field(name="🔥 سلسلة", value=f"**{user.get('streak', 0)}** أيام", inline=True)
     embed.add_field(name="✅ محلول", value=f"**{user.get('total_solved', 0)}**", inline=True)
     embed.add_field(name="⚔️ فوز", value=f"**{user.get('duels_won', 0)}**", inline=True)
     embed.add_field(name="💔 خسارة", value=f"**{user.get('duels_lost', 0)}**", inline=True)
-
     badges = user.get("badges", [])
-    badge_map = {
-        "first_solve": "🌟", "solver_10": "⭐", "solver_50": "💎",
-        "streak_7": "🔥", "streak_30": "🌈", "duelist": "⚔️",
-        "warrior": "🗡️", "boss_killer": "🐉", "rich": "💰",
-        "level_10": "👑", "level_20": "🏛️"
-    }
+    bmap = {"first_solve": "🌟", "solver_10": "⭐", "solver_50": "💎", "streak_7": "🔥", "streak_30": "🌈", "duelist": "⚔️", "warrior": "🗡️", "boss_killer": "🐉", "rich": "💰", "level_10": "👑", "level_20": "🏛️"}
     if badges:
-        embed.add_field(name="🏅 شارات", value=" ".join([badge_map.get(b, "🏅") for b in badges]), inline=False)
+        embed.add_field(name="🏅 شارات", value=" ".join([bmap.get(b, "🏅") for b in badges]), inline=False)
     else:
         embed.add_field(name="🏅 شارات", value="ما عندك شارات بعد", inline=False)
-
-    if user.get("xp_boost") and user["xp_boost"] > time.time():
-        remaining = int(user["xp_boost"] - time.time()) // 60
-        embed.add_field(name="⚡ بوست", value=f"2x XP — باقي {remaining} دقيقة", inline=False)
+    if user.get("xp_boost", 0) > time.time():
+        embed.add_field(name="⚡", value=f"2x XP — باقي {int((user['xp_boost'] - time.time()) // 60)} دقيقة", inline=False)
 
     view = discord.ui.View(timeout=120)
-    back_btn = discord.ui.Button(label="🔙 رجوع", style=discord.ButtonStyle.secondary)
-    async def back_cb(inter):
-        if inter.user.id != interaction.user.id:
+    btn = discord.ui.Button(label="🔙 رجوع", style=discord.ButtonStyle.secondary)
+    uid = interaction.user.id
+    async def cb(inter):
+        if inter.user.id != uid:
             await inter.response.send_message("❌ مو لك!", ephemeral=True)
             return
-        e = create_main_embed(interaction.user.id)
-        await inter.response.edit_message(embed=e, view=MainMenuView(interaction.user.id))
-    back_btn.callback = back_cb
-    view.add_item(back_btn)
-
+        await inter.response.edit_message(embed=create_main_embed(uid), view=MainMenuView(uid))
+    btn.callback = cb
+    view.add_item(btn)
     await interaction.response.edit_message(embed=embed, view=view)
 
 
 async def show_leaderboard(interaction):
     if not data["users"]:
         embed = discord.Embed(title="🏅 المتصدرين", description="ما في لاعبين بعد!", color=discord.Color.gold())
-        view = discord.ui.View(timeout=120)
-        back_btn = discord.ui.Button(label="🔙 رجوع", style=discord.ButtonStyle.secondary)
-        async def back_cb(inter):
-            e = create_main_embed(interaction.user.id)
-            await inter.response.edit_message(embed=e, view=MainMenuView(interaction.user.id))
-        back_btn.callback = back_cb
-        view.add_item(back_btn)
-        await interaction.response.edit_message(embed=embed, view=view)
-        return
-
-    sorted_users = sorted(data["users"].items(), key=lambda x: x[1].get("xp", 0), reverse=True)
-    medals = ["🥇", "🥈", "🥉"]
-    text = ""
-
-    for i, (uid, udata) in enumerate(sorted_users[:15]):
-        try:
-            member = interaction.guild.get_member(int(uid))
-            name = member.display_name if member else f"User#{uid[:6]}"
-        except:
-            name = f"User#{uid[:6]}"
-        medal = medals[i] if i < 3 else f"**{i+1}.**"
-        level = udata.get("level", 0)
-        text += f"{medal} **{name}** — {udata.get('xp', 0)} XP (Lv.{level})\n"
-
-    embed = discord.Embed(title="🏅 لوحة المتصدرين", description=text, color=discord.Color.gold())
-
-    uid = str(interaction.user.id)
-    for i, (u, _) in enumerate(sorted_users):
-        if u == uid:
-            embed.add_field(name="📊 ترتيبك", value=f"**#{i+1}**", inline=False)
-            break
-
-    embed.set_footer(text=f"إجمالي: {len(sorted_users)} مبرمج")
+    else:
+        sorted_users = sorted(data["users"].items(), key=lambda x: x[1].get("xp", 0), reverse=True)
+        medals = ["🥇", "🥈", "🥉"]
+        text = ""
+        for i, (uid_str, udata) in enumerate(sorted_users[:15]):
+            try:
+                member = interaction.guild.get_member(int(uid_str))
+                name = member.display_name if member else f"User#{uid_str[:6]}"
+            except:
+                name = f"User#{uid_str[:6]}"
+            medal = medals[i] if i < 3 else f"**{i+1}.**"
+            text += f"{medal} **{name}** — {udata.get('xp', 0)} XP (Lv.{udata.get('level', 0)})\n"
+        embed = discord.Embed(title="🏅 لوحة المتصدرين", description=text, color=discord.Color.gold())
+        me = str(interaction.user.id)
+        for i, (u, _) in enumerate(sorted_users):
+            if u == me:
+                embed.add_field(name="📊 ترتيبك", value=f"**#{i+1}**", inline=False)
+                break
+        embed.set_footer(text=f"إجمالي: {len(sorted_users)} مبرمج")
 
     view = discord.ui.View(timeout=120)
-    back_btn = discord.ui.Button(label="🔙 رجوع", style=discord.ButtonStyle.secondary)
-    async def back_cb(inter):
-        if inter.user.id != interaction.user.id:
+    btn = discord.ui.Button(label="🔙 رجوع", style=discord.ButtonStyle.secondary)
+    uid = interaction.user.id
+    async def cb(inter):
+        if inter.user.id != uid:
             await inter.response.send_message("❌ مو لك!", ephemeral=True)
             return
-        e = create_main_embed(interaction.user.id)
-        await inter.response.edit_message(embed=e, view=MainMenuView(interaction.user.id))
-    back_btn.callback = back_cb
-    view.add_item(back_btn)
-
+        await inter.response.edit_message(embed=create_main_embed(uid), view=MainMenuView(uid))
+    btn.callback = cb
+    view.add_item(btn)
     await interaction.response.edit_message(embed=embed, view=view)
 
 
-async def show_duels_menu(interaction):
+async def show_duels_info(interaction):
     user = get_user(interaction.user.id)
     total = user.get('duels_won', 0) + user.get('duels_lost', 0)
-    winrate = round(user.get('duels_won', 0) / total * 100) if total > 0 else 0
-
+    wr = round(user.get('duels_won', 0) / total * 100) if total > 0 else 0
     embed = discord.Embed(
         title="⚔️ المبارزات",
         description=(
-            "تحدى أي عضو!\n\n"
             "**كيف تشتغل:**\n"
-            "1️⃣ `/duel @اسم`\n"
+            "1️⃣ اكتب `/duel @اسم` في الشات\n"
             "2️⃣ الشخص يقبل أو يرفض\n"
-            "3️⃣ البوت يعطيكم تحدي\n"
+            "3️⃣ البوت يعطيكم تحدي مشترك\n"
             "4️⃣ أسرع حل صح يكسب!\n\n"
             f"━━━━━━━━━━━━━━━━━━━━━━━\n"
             f"🏆 فوز: **{user.get('duels_won', 0)}** | 💔 خسارة: **{user.get('duels_lost', 0)}**\n"
-            f"📊 نسبة الفوز: **{winrate}%**"
+            f"📊 نسبة الفوز: **{wr}%**"
         ),
         color=discord.Color.red()
     )
-
     view = discord.ui.View(timeout=120)
-    back_btn = discord.ui.Button(label="🔙 رجوع", style=discord.ButtonStyle.secondary)
-    async def back_cb(inter):
-        if inter.user.id != interaction.user.id:
+    btn = discord.ui.Button(label="🔙 رجوع", style=discord.ButtonStyle.secondary)
+    uid = interaction.user.id
+    async def cb(inter):
+        if inter.user.id != uid:
             await inter.response.send_message("❌ مو لك!", ephemeral=True)
             return
-        e = create_main_embed(interaction.user.id)
-        await inter.response.edit_message(embed=e, view=MainMenuView(interaction.user.id))
-    back_btn.callback = back_cb
-    view.add_item(back_btn)
-
+        await inter.response.edit_message(embed=create_main_embed(uid), view=MainMenuView(uid))
+    btn.callback = cb
+    view.add_item(btn)
     await interaction.response.edit_message(embed=embed, view=view)
 
 
 async def show_boss_info(interaction):
     if not data.get("boss") or data["boss"].get("hp", 0) <= 0:
         spawn_boss()
-
     boss = data.get("boss")
     if not boss:
-        embed = discord.Embed(title="🐉 البوس", description="ما في بوس! انتظر...", color=discord.Color.dark_grey())
+        embed = discord.Embed(title="🐉", description="ما في بوس! انتظر...", color=discord.Color.dark_grey())
         await interaction.response.edit_message(embed=embed, view=MainMenuView(interaction.user.id))
         return
-
     hp_bar = create_progress_bar(boss["hp"], boss.get("max_hp", 500), 20)
-    boss_lang = boss.get("lang", "python")
-
+    desc = boss["description"]
+    if len(desc) > 800:
+        desc = desc[:800] + "..."
     embed = discord.Embed(
-        title=f"🐉 بوس: {boss['title']}",
+        title=f"🐉 {boss['title']}",
         description=(
-            f"🌐 اللغة: **{LANG_NAMES.get(boss_lang, boss_lang)}**\n\n"
-            f"**{boss['description']}**\n\n"
+            f"{desc}\n\n"
             f"━━━━━━━━━━━━━━━━━━━━━━━\n"
             f"❤️ HP: {boss['hp']}/{boss.get('max_hp', 500)}\n"
             f"{hp_bar}\n"
@@ -1884,29 +2008,22 @@ async def show_boss_info(interaction):
         color=discord.Color.dark_red()
     )
     embed.add_field(name="🎁 مكافأة", value=f"+{boss.get('xp_reward', 200)} XP | +{boss.get('coins_reward', 500)} 🪙", inline=False)
-
-    top_dmg = sorted(
-        [(uid, udata.get("boss_damage", 0)) for uid, udata in data["users"].items() if udata.get("boss_damage", 0) > 0],
+    top = sorted(
+        [(uid, ud.get("boss_damage", 0)) for uid, ud in data["users"].items() if ud.get("boss_damage", 0) > 0],
         key=lambda x: x[1], reverse=True
     )[:5]
-
-    if top_dmg:
-        dmg_text = ""
-        for i, (uid, dmg) in enumerate(top_dmg):
+    if top:
+        txt = ""
+        for i, (uid_str, dmg) in enumerate(top):
             try:
-                member = interaction.guild.get_member(int(uid))
-                name = member.display_name if member else f"User#{uid[:6]}"
+                m = interaction.guild.get_member(int(uid_str))
+                n = m.display_name if m else f"User#{uid_str[:6]}"
             except:
-                name = f"User#{uid[:6]}"
-            dmg_text += f"**{i+1}.** {name} — {dmg} ضرر\n"
-        embed.add_field(name="⚔️ أكثر ضرر", value=dmg_text, inline=False)
-
-    embed.add_field(name="📝 كيف تهاجم؟", value="حل التحدي = 30-80 ضرر عشوائي!", inline=False)
-
-    user_lang = get_user_lang(interaction.user.id)
-    if user_lang != boss_lang:
-        embed.add_field(name="⚠️ تنبيه", value=f"البوس بلغة **{LANG_NAMES.get(boss_lang, boss_lang)}** ولغتك **{LANG_NAMES.get(user_lang, user_lang)}**\nالحل لازم يكون بلغة البوس!", inline=False)
-
+                n = f"User#{uid_str[:6]}"
+            txt += f"**{i+1}.** {n} — {dmg} ضرر\n"
+        embed.add_field(name="⚔️ أكثر ضرر", value=txt, inline=False)
+    embed.add_field(name="📝 كيف؟", value="حل التحدي بأي لغة تبيها = 30-80 ضرر عشوائي!", inline=False)
+    embed.add_field(name="🧪 مثال", value=f"Input: `{boss['test_cases'][0]['input']}`\nOutput: `{boss['test_cases'][0]['output']}`", inline=False)
     await interaction.response.edit_message(embed=embed, view=BossAttackView(interaction.user.id))
 
 
@@ -1918,8 +2035,11 @@ async def show_shop(interaction):
             f"رصيدك: **{user.get('coins', 0)}** 🪙\n\n"
             f"━━━━━━━━━━━━━━━━━━━━━━━\n\n"
             f"🎨 **لقب مخصص** — 200🪙\n"
+            f"يظهر في ملفك الشخصي\n\n"
             f"⚡ **2x XP ساعة** — 300🪙\n"
-            f"🛡️ **حماية السلسلة** — 150🪙"
+            f"كل XP يتضاعف لمدة ساعة\n\n"
+            f"🛡️ **حماية السلسلة** — 150🪙\n"
+            f"تحمي سلسلة الانتصارات مرة واحدة"
         ),
         color=discord.Color.purple()
     )
@@ -1934,92 +2054,90 @@ async def show_help(interaction):
     )
     embed.add_field(
         name="🎮 الأوامر",
-        value="`/code` — القائمة الرئيسية\n`/help` — المساعدة\n`/duel @اسم` — مبارزة\n`/pay @اسم المبلغ` — تحويل عملات\n`/profile` — الملف\n`/leaderboard` — المتصدرين\n`/lang` — تغيير اللغة",
+        value="`/code` — القائمة الرئيسية\n`/help` — المساعدة\n`/duel @اسم` — مبارزة\n`/pay @اسم المبلغ` — تحويل\n`/profile` — ملفك\n`/leaderboard` — المتصدرين\n`/lang` — تغيير اللغة",
         inline=False
     )
-    embed.add_field(
-        name="🌐 اللغات المدعومة",
-        value="🐍 Python | ⚙️ C++ | 🟣 C#",
-        inline=False
-    )
+    embed.add_field(name="🌐 اللغات", value="🐍 Python | ⚙️ C++ | 🟣 C#", inline=False)
     embed.add_field(
         name="📝 كيف تحل؟",
-        value="1. اختر لغة من `/lang` أو القائمة\n2. اختر تحدي\n3. اكتب الكود الكامل (مع input/output)\n4. البوت يختبر تلقائياً!",
+        value=(
+            "1. اختر لغة\n"
+            "2. اختر تحدي\n"
+            "3. اضغط 'أرسل حلك'\n"
+            "4. اكتب برنامج كامل (مع input/output)\n"
+            "5. البوت يختبر تلقائياً!\n\n"
+            "**مهم:** أي طريقة حل مقبولة! المهم الناتج يكون صحيح بالضبط"
+        ),
         inline=False
     )
     embed.add_field(
-        name="⚠️ مهم",
-        value="• كل تحدي تقدر تحله مرة واحدة بس!\n• التحديات تختلف حسب اللغة\n• الأوامر تختفي تلقائياً\n• النتائج خاصة بك",
+        name="⚠️ نصائح",
+        value=(
+            "• كل تحدي مرة واحدة بس (ما ينفع تكرر)\n"
+            "• تأكد الناتج يطابق المتوقع بالضبط\n"
+            "• الأوامر خاصة بك ما حد يشوفها\n"
+            "• حقل الكود فاضي تماماً — أنت تكتب كل شي"
+        ),
         inline=False
     )
-
     view = discord.ui.View(timeout=120)
-    back_btn = discord.ui.Button(label="🔙 رجوع", style=discord.ButtonStyle.secondary)
-    async def back_cb(inter):
-        if inter.user.id != interaction.user.id:
+    btn = discord.ui.Button(label="🔙 رجوع", style=discord.ButtonStyle.secondary)
+    uid = interaction.user.id
+    async def cb(inter):
+        if inter.user.id != uid:
             await inter.response.send_message("❌ مو لك!", ephemeral=True)
             return
-        e = create_main_embed(interaction.user.id)
-        await inter.response.edit_message(embed=e, view=MainMenuView(interaction.user.id))
-    back_btn.callback = back_cb
-    view.add_item(back_btn)
-
+        await inter.response.edit_message(embed=create_main_embed(uid), view=MainMenuView(uid))
+    btn.callback = cb
+    view.add_item(btn)
     await interaction.response.edit_message(embed=embed, view=view)
 
 
 async def resolve_duel(interaction, duel_id):
     duel = data["duels"][duel_id]
     results = duel["results"]
-    challenger_id = duel["challenger"]
-    opponent_id = duel["opponent"]
-    c_result = results.get(challenger_id, {})
-    o_result = results.get(opponent_id, {})
-    c_passed = c_result.get("passed", 0)
-    o_passed = o_result.get("passed", 0)
-    c_time = c_result.get("time", 99999)
-    o_time = o_result.get("time", 99999)
+    cid = duel["challenger"]
+    oid = duel["opponent"]
+    cr = results.get(cid, {})
+    ore = results.get(oid, {})
+    cp = cr.get("passed", 0)
+    op = ore.get("passed", 0)
+    ct_time = cr.get("time", 99999)
+    ot = ore.get("time", 99999)
 
-    winner_id = None
-    loser_id = None
-
-    if c_passed > o_passed:
-        winner_id, loser_id = challenger_id, opponent_id
-    elif o_passed > c_passed:
-        winner_id, loser_id = opponent_id, challenger_id
-    elif c_time < o_time:
-        winner_id, loser_id = challenger_id, opponent_id
-    elif o_time < c_time:
-        winner_id, loser_id = opponent_id, challenger_id
+    winner_id = loser_id = None
+    if cp > op:
+        winner_id, loser_id = cid, oid
+    elif op > cp:
+        winner_id, loser_id = oid, cid
+    elif ct_time < ot:
+        winner_id, loser_id = cid, oid
+    elif ot < ct_time:
+        winner_id, loser_id = oid, cid
 
     if winner_id:
-        winner = get_user(int(winner_id))
-        loser = get_user(int(loser_id))
-        winner["duels_won"] = winner.get("duels_won", 0) + 1
-        loser["duels_lost"] = loser.get("duels_lost", 0) + 1
-        winner["xp"] += 100
-        winner["coins"] = winner.get("coins", 0) + 75
-        winner["level"] = get_level(winner["xp"])
-        loser["xp"] += 25
-        loser["level"] = get_level(loser["xp"])
-
+        w = get_user(int(winner_id))
+        l = get_user(int(loser_id))
+        w["duels_won"] = w.get("duels_won", 0) + 1
+        l["duels_lost"] = l.get("duels_lost", 0) + 1
+        w["xp"] += 100
+        w["coins"] = w.get("coins", 0) + 75
+        w["level"] = get_level(w["xp"])
+        l["xp"] += 25
+        l["level"] = get_level(l["xp"])
         try:
-            w_member = interaction.guild.get_member(int(winner_id))
-            l_member = interaction.guild.get_member(int(loser_id))
-            w_name = w_member.display_name if w_member else "???"
-            l_name = l_member.display_name if l_member else "???"
+            wm = interaction.guild.get_member(int(winner_id))
+            lm = interaction.guild.get_member(int(loser_id))
+            wn = wm.display_name if wm else "???"
+            ln = lm.display_name if lm else "???"
         except:
-            w_name, l_name = "???", "???"
-
-        embed = discord.Embed(
-            title="⚔️ نتيجة المبارزة!",
-            description=f"🏆 **{w_name}** فاز على **{l_name}**!",
-            color=discord.Color.gold()
-        )
-        embed.add_field(name="🎁 مكافآت", value=f"🏆 الفائز: +100 XP +75🪙\n💔 الخاسر: +25 XP", inline=False)
+            wn, ln = "???", "???"
+        embed = discord.Embed(title="⚔️ نتيجة المبارزة!", description=f"🏆 **{wn}** فاز!", color=discord.Color.gold())
+        embed.add_field(name="🎁", value=f"🏆 +100 XP +75🪙\n💔 +25 XP", inline=False)
     else:
-        embed = discord.Embed(title="⚔️ تعادل!", description="🤝 نفس المستوى والسرعة!", color=discord.Color.blue())
-        for uid in [challenger_id, opponent_id]:
-            u = get_user(int(uid))
+        embed = discord.Embed(title="⚔️ تعادل!", description="🤝 أداء متساوي!", color=discord.Color.blue())
+        for uid_str in [cid, oid]:
+            u = get_user(int(uid_str))
             u["xp"] += 50
             u["level"] = get_level(u["xp"])
 
@@ -2027,16 +2145,15 @@ async def resolve_duel(interaction, duel_id):
     if duel_id in data.get("duels", {}):
         del data["duels"][duel_id]
         save_data()
-
     await interaction.channel.send(embed=embed)
 
 
 @bot.event
 async def on_ready():
     print(f"━━━━━━━━━━━━━━━━━━━━━━━━━━")
-    print(f"  🤖 Code Arena Bot v3.0")
-    print(f"  ✅ {bot.user} متصل!")
-    print(f"  📡 السيرفرات: {len(bot.guilds)}")
+    print(f"  🤖 Code Arena v3.0")
+    print(f"  ✅ {bot.user}")
+    print(f"  📡 {len(bot.guilds)} سيرفرات")
     print(f"━━━━━━━━━━━━━━━━━━━━━━━━━━")
     try:
         synced = await bot.tree.sync()
@@ -2052,17 +2169,17 @@ async def on_ready():
 @tasks.loop(minutes=5)
 async def cleanup_messages():
     now = time.time()
-    for cid, messages in list(data.get("bot_messages", {}).items()):
-        old = [m for m in messages if now - m["time"] > 300]
-        for msg_data in old:
+    for cid, msgs in list(data.get("bot_messages", {}).items()):
+        old = [m for m in msgs if now - m["time"] > 300]
+        for md in old:
             try:
-                channel = bot.get_channel(int(cid))
-                if channel:
-                    msg = await channel.fetch_message(msg_data["id"])
+                ch = bot.get_channel(int(cid))
+                if ch:
+                    msg = await ch.fetch_message(md["id"])
                     await msg.delete()
             except:
                 pass
-        data["bot_messages"][cid] = [m for m in messages if now - m["time"] <= 300]
+        data["bot_messages"][cid] = [m for m in msgs if now - m["time"] <= 300]
     save_data()
 
 
@@ -2075,44 +2192,38 @@ async def boss_respawn():
 
 
 @bot.tree.command(name="code", description="🤖 افتح Code Arena")
-async def code_command(interaction: discord.Interaction):
+async def code_cmd(interaction: discord.Interaction):
     get_user(interaction.user.id)
-    embed = create_main_embed(interaction.user.id)
-    await interaction.response.send_message(embed=embed, view=MainMenuView(interaction.user.id), ephemeral=True)
+    await interaction.response.send_message(embed=create_main_embed(interaction.user.id), view=MainMenuView(interaction.user.id), ephemeral=True)
 
 
 @bot.tree.command(name="help", description="📖 المساعدة")
-async def help_command(interaction: discord.Interaction):
+async def help_cmd(interaction: discord.Interaction):
     embed = discord.Embed(
-        title="📖 دليل Code Arena",
-        description="الأوامر:\n`/code` — القائمة\n`/help` — المساعدة\n`/duel @اسم` — مبارزة\n`/pay @اسم المبلغ` — تحويل\n`/profile` — الملف\n`/leaderboard` — المتصدرين\n`/lang` — تغيير اللغة",
+        title="📖 Code Arena",
+        description="الأوامر:\n`/code` — القائمة\n`/help` — المساعدة\n`/duel @اسم` — مبارزة\n`/pay @اسم المبلغ` — تحويل\n`/profile` — ملفك\n`/leaderboard` — المتصدرين\n`/lang` — تغيير اللغة\n\n**أي طريقة حل مقبولة! المهم الناتج صحيح**",
         color=discord.Color.blue()
     )
     await interaction.response.send_message(embed=embed, ephemeral=True)
 
 
 @bot.tree.command(name="lang", description="🌐 تغيير لغة البرمجة")
-@app_commands.describe(language="اختر اللغة")
+@app_commands.describe(language="اللغة")
 @app_commands.choices(language=[
     app_commands.Choice(name="🐍 Python", value="python"),
     app_commands.Choice(name="⚙️ C++", value="cpp"),
     app_commands.Choice(name="🟣 C#", value="csharp")
 ])
-async def lang_command(interaction: discord.Interaction, language: app_commands.Choice[str]):
+async def lang_cmd(interaction: discord.Interaction, language: app_commands.Choice[str]):
     user = get_user(interaction.user.id)
     user["lang"] = language.value
     save_data()
-    embed = discord.Embed(
-        title="✅ تم تغيير اللغة!",
-        description=f"لغتك الآن: **{language.name}**",
-        color=discord.Color.green()
-    )
-    await interaction.response.send_message(embed=embed, ephemeral=True)
+    await interaction.response.send_message(f"✅ لغتك الآن: **{language.name}**", ephemeral=True)
 
 
 @bot.tree.command(name="duel", description="⚔️ تحدي عضو")
 @app_commands.describe(opponent="العضو")
-async def duel_command(interaction: discord.Interaction, opponent: discord.User):
+async def duel_cmd(interaction: discord.Interaction, opponent: discord.User):
     if opponent.id == interaction.user.id:
         await interaction.response.send_message("❌ ما تقدر تتحدى نفسك!", ephemeral=True)
         return
@@ -2121,11 +2232,10 @@ async def duel_command(interaction: discord.Interaction, opponent: discord.User)
         return
     embed = discord.Embed(
         title="⚔️ طلب مبارزة!",
-        description=f"**{interaction.user.display_name}** يتحدى **{opponent.display_name}**!\n\n🏆 الفائز: +100 XP +75🪙",
+        description=f"**{interaction.user.display_name}** يتحدى **{opponent.display_name}**!\n🏆 الفائز: +100 XP +75🪙",
         color=discord.Color.red()
     )
-    view = DuelRequestView(interaction.user, opponent)
-    await interaction.response.send_message(content=f"{opponent.mention}", embed=embed, view=view)
+    await interaction.response.send_message(content=f"{opponent.mention}", embed=embed, view=DuelRequestView(interaction.user, opponent))
     try:
         sent = await interaction.original_response()
         track_bot_message(interaction.channel_id, sent.id)
@@ -2135,7 +2245,7 @@ async def duel_command(interaction: discord.Interaction, opponent: discord.User)
 
 @bot.tree.command(name="pay", description="💰 تحويل عملات")
 @app_commands.describe(user="العضو", amount="المبلغ")
-async def pay_command(interaction: discord.Interaction, user: discord.User, amount: int):
+async def pay_cmd(interaction: discord.Interaction, user: discord.User, amount: int):
     if user.id == interaction.user.id:
         await interaction.response.send_message("❌ ما تقدر تحول لنفسك!", ephemeral=True)
         return
@@ -2150,65 +2260,60 @@ async def pay_command(interaction: discord.Interaction, user: discord.User, amou
     sender["coins"] -= amount
     receiver["coins"] = receiver.get("coins", 0) + amount
     save_data()
-    embed = discord.Embed(
-        title="✅ تم!",
-        description=f"💰 **{amount}🪙** → **{user.display_name}**\nرصيدك: **{sender['coins']}🪙**",
-        color=discord.Color.green()
-    )
-    await interaction.response.send_message(embed=embed, ephemeral=True)
+    await interaction.response.send_message(f"✅ **{amount}🪙** → **{user.display_name}**\nرصيدك: **{sender['coins']}🪙**", ephemeral=True)
 
 
 @bot.tree.command(name="profile", description="👤 الملف الشخصي")
-@app_commands.describe(user="العضو (اختياري)")
-async def profile_command(interaction: discord.Interaction, user: Optional[discord.User] = None):
+@app_commands.describe(user="عضو (اختياري)")
+async def profile_cmd(interaction: discord.Interaction, user: Optional[discord.User] = None):
     target = user or interaction.user
     u = get_user(target.id)
     level = u["level"]
     xp = u["xp"]
-    next_xp = xp_for_next_level(level)
-    prev_xp = LEVEL_THRESHOLDS[level] if level < len(LEVEL_THRESHOLDS) else 0
-    if next_xp == float('inf'):
+    nxp = xp_for_next_level(level)
+    pxp = LEVEL_THRESHOLDS[level] if level < len(LEVEL_THRESHOLDS) else 0
+    if nxp == float('inf'):
         pbar = create_progress_bar(1, 1)
         ptxt = "MAX! 🏆"
     else:
-        pbar = create_progress_bar(xp - prev_xp, next_xp - prev_xp)
-        ptxt = f"{xp - prev_xp}/{next_xp - prev_xp} XP"
+        pbar = create_progress_bar(xp - pxp, nxp - pxp)
+        ptxt = f"{xp - pxp}/{nxp - pxp} XP"
     lang = u.get("lang", "python")
     ct = u.get("custom_title", "")
     tt = f'「{ct}」\n' if ct else ""
     embed = discord.Embed(title=f"👤 {target.display_name}", color=discord.Color.from_rgb(88, 101, 242))
     embed.set_thumbnail(url=target.display_avatar.url)
     embed.description = f"{tt}**Lv.{level}** {get_level_title(level)}\n{pbar}\n{ptxt}\n🌐 {LANG_NAMES.get(lang, lang)}"
-    embed.add_field(name="💫 XP", value=f"**{xp}**", inline=True)
+    embed.add_field(name="💫", value=f"**{xp}** XP", inline=True)
     embed.add_field(name="🪙", value=f"**{u.get('coins', 0)}**", inline=True)
     embed.add_field(name="🔥", value=f"**{u.get('streak', 0)}**", inline=True)
     embed.add_field(name="✅", value=f"**{u.get('total_solved', 0)}**", inline=True)
-    embed.add_field(name="⚔️", value=f"**{u.get('duels_won', 0)}**", inline=True)
-    embed.add_field(name="💔", value=f"**{u.get('duels_lost', 0)}**", inline=True)
-    badges = u.get("badges", [])
+    embed.add_field(name="⚔️", value=f"**{u.get('duels_won', 0)}**W", inline=True)
+    embed.add_field(name="💔", value=f"**{u.get('duels_lost', 0)}**L", inline=True)
     bmap = {"first_solve": "🌟", "solver_10": "⭐", "solver_50": "💎", "streak_7": "🔥", "streak_30": "🌈", "duelist": "⚔️", "warrior": "🗡️", "boss_killer": "🐉", "rich": "💰", "level_10": "👑", "level_20": "🏛️"}
+    badges = u.get("badges", [])
     if badges:
         embed.add_field(name="🏅", value=" ".join([bmap.get(b, "🏅") for b in badges]), inline=False)
     await interaction.response.send_message(embed=embed, ephemeral=True)
 
 
 @bot.tree.command(name="leaderboard", description="🏅 المتصدرين")
-async def leaderboard_command(interaction: discord.Interaction):
+async def lb_cmd(interaction: discord.Interaction):
     if not data["users"]:
-        await interaction.response.send_message(embed=discord.Embed(title="🏅", description="ما في لاعبين!", color=discord.Color.gold()), ephemeral=True)
+        await interaction.response.send_message("🏅 ما في لاعبين!", ephemeral=True)
         return
-    sorted_users = sorted(data["users"].items(), key=lambda x: x[1].get("xp", 0), reverse=True)
+    su = sorted(data["users"].items(), key=lambda x: x[1].get("xp", 0), reverse=True)
     medals = ["🥇", "🥈", "🥉"]
-    text = ""
-    for i, (uid, udata) in enumerate(sorted_users[:10]):
+    txt = ""
+    for i, (uid_str, ud) in enumerate(su[:10]):
         try:
-            member = interaction.guild.get_member(int(uid))
-            name = member.display_name if member else f"User#{uid[:6]}"
+            m = interaction.guild.get_member(int(uid_str))
+            n = m.display_name if m else f"#{uid_str[:6]}"
         except:
-            name = f"User#{uid[:6]}"
-        medal = medals[i] if i < 3 else f"**{i+1}.**"
-        text += f"{medal} **{name}** — {udata.get('xp', 0)} XP (Lv.{udata.get('level', 0)})\n"
-    embed = discord.Embed(title="🏅 المتصدرين", description=text, color=discord.Color.gold())
+            n = f"#{uid_str[:6]}"
+        md = medals[i] if i < 3 else f"**{i+1}.**"
+        txt += f"{md} **{n}** — {ud.get('xp', 0)} XP\n"
+    embed = discord.Embed(title="🏅 المتصدرين", description=txt, color=discord.Color.gold())
     await interaction.response.send_message(embed=embed, ephemeral=True)
 
 
